@@ -189,7 +189,7 @@ def test_changes_do_not_cross_configuration_generations():
     "scenario,state",
     [
         ("campus-up", "all-up"),
-        ("campus-degraded", "not-all-up"),
+        ("campus-degraded", "degraded"),
         ("campus-down", "not-all-up"),
         ("vm-stopped", "not-all-up"),
         ("office-unreachable", "holder-unreachable"),
@@ -208,5 +208,14 @@ def test_mismatch_takes_priority_over_tunnel_state():
     envelope = _envelope("campus-down")
     envelope["data"]["holders"][0]["state"] = "mismatch"
     snapshot = Snapshot.from_envelope(envelope, taken_at=100)
-    assert overall(snapshot, busy=False) == Overall("holder-unreachable", False)
+    assert overall(snapshot, busy=False) == Overall("mismatch", False)
     assert changes(_snapshot("campus-down"), snapshot) == []
+
+
+def test_offline_holder_does_not_mask_degraded_tunnel():
+    envelope = _envelope("campus-degraded")
+    envelope["data"]["holders"].extend(
+        _envelope("office-unreachable")["data"]["holders"][-1:]
+    )
+    snapshot = Snapshot.from_envelope(envelope, taken_at=100)
+    assert overall(snapshot, busy=False) == Overall("degraded", False)

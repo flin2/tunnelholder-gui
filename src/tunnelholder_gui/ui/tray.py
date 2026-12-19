@@ -10,13 +10,16 @@ from PySide6.QtWidgets import QApplication, QMenu
 
 from ..actions import Actions, buttons
 from ..model import Overall, RowKey, Snapshot, TunnelKey
+from .app_icon import make_ligature
 from .controls import draw_state_mark
 
 _STATES = {
-    "holder-unreachable": ("Holder unreachable", "#c33346"),
-    "not-all-up": ("Some tunnels are not up", "#aa5900"),
-    "all-up": ("All tunnels up", "#187b52"),
-    "no-tunnels": ("No tunnels configured", "#697588"),
+    "mismatch": ("Holder version mismatch", "#c33346"),
+    "degraded": ("Tunnel degraded", "#aa5900"),
+    "holder-unreachable": ("Holder unreachable", None),
+    "not-all-up": ("Some tunnels inactive", None),
+    "all-up": ("All tunnels up", None),
+    "no-tunnels": ("No tunnels configured", None),
     "stale": ("Status unavailable", "#aa5900"),
 }
 _SIZES = (16, 20, 22, 24, 32, 40, 44, 48, 64)
@@ -36,16 +39,14 @@ def _points(*vertices: tuple[float, float]) -> QPolygonF:
 
 
 def _draw_state(painter: QPainter, state: str) -> None:
-    if state == "holder-unreachable":
+    if state == "mismatch":
         painter.drawPolygon(
             _points(
                 (7, 2), (15, 2), (20, 7), (20, 15), (15, 20), (7, 20), (2, 15), (2, 7)
             )
         )
-    elif state == "not-all-up":
+    elif state == "degraded":
         painter.drawPolygon(_points((11, 1.5), (21, 19.5), (1, 19.5)))
-    elif state == "all-up":
-        painter.drawEllipse(QRectF(2, 2, 18, 18))
     else:
         painter.drawRoundedRect(QRectF(2, 2, 18, 18), 3, 3)
 
@@ -57,16 +58,12 @@ def _draw_detail(painter: QPainter, state: str, mask: bool) -> None:
     pen.setCapStyle(Qt.PenCapStyle.RoundCap)
     pen.setJoinStyle(Qt.PenJoinStyle.RoundJoin)
     painter.setPen(pen)
-    if state == "holder-unreachable":
+    if state == "mismatch":
         painter.drawLine(QPointF(8, 8), QPointF(14, 14))
         painter.drawLine(QPointF(14, 8), QPointF(8, 14))
-    elif state in ("not-all-up", "stale"):
+    else:
         painter.drawLine(QPointF(11, 8), QPointF(11, 12))
         painter.drawPoint(QPointF(11, 15.5))
-    elif state == "all-up":
-        painter.drawPolyline(_points((7, 11), (10, 14), (15, 8)))
-    else:
-        painter.drawLine(QPointF(7.5, 11), QPointF(14.5, 11))
 
 
 def _draw_busy(painter: QPainter, mask: bool) -> None:
@@ -94,6 +91,7 @@ def make_icon(
         mask = sys.platform == "darwin"
     state = "stale" if stale else status.state
     _, color = _STATES[state]
+    mark = make_ligature() if color is None else None
     icon = QIcon()
     for size in _SIZES:
         pixmap = QPixmap(size, size)
@@ -101,10 +99,20 @@ def make_icon(
         painter = QPainter(pixmap)
         painter.setRenderHint(QPainter.RenderHint.Antialiasing)
         painter.scale(size / 24, size / 24)
-        painter.setPen(Qt.PenStyle.NoPen)
-        painter.setBrush(QColor("black" if mask else color))
-        _draw_state(painter, state)
-        _draw_detail(painter, state, mask)
+        if mark is not None:
+            mark.render(painter, QRectF(0, 0, 24, 24))
+            painter.setCompositionMode(
+                QPainter.CompositionMode.CompositionMode_SourceIn
+            )
+            ink = (
+                QColor("black") if mask else QApplication.palette().windowText().color()
+            )
+            painter.fillRect(QRectF(0, 0, 24, 24), ink)
+        else:
+            painter.setPen(Qt.PenStyle.NoPen)
+            painter.setBrush(QColor("black" if mask else color))
+            _draw_state(painter, state)
+            _draw_detail(painter, state, mask)
         if status.busy:
             _draw_busy(painter, mask)
         painter.end()

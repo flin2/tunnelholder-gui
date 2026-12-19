@@ -61,7 +61,7 @@ from ..diagnose import holder_reason
 from ..model import Holder, Key, Route, RowKey, Snapshot, Tunnel
 from ..poller import Poller
 from ..runner import Result, Runner
-from . import diagnose, settings
+from . import diagnose, settings, updates
 from .controls import (
     ConfigLink,
     InfoButton,
@@ -96,7 +96,7 @@ _KINDS = {
 }
 _COMPATIBILITY_ERRORS = {"version-unsupported", "not-installed"}
 _PENDING_SAFE = {"why", "ssh", "copy-alias"}
-_CONFIRM_OPERATIONS = {"tunnel": "down", "route": "close"}
+_CONFIRM_OPERATIONS = {"tunnel": "down", "route": "close", "holder": "update"}
 _NAME_WIDTH = 174
 _CANCEL = Button("cancel", "Cancel")
 _RowData = Tunnel | Holder | Route | Key
@@ -230,9 +230,10 @@ class _ConnectionPrompt:
     dialog: QMessageBox
     generation: int
     operation: str
-    target: Tunnel | Route
+    target: Tunnel | Route | Holder
     holder: Holder | None
     offer: _Offer | None
+    version: str | None = None
 
 
 @dataclass(frozen=True)
@@ -249,6 +250,11 @@ class _ActionFailure(_Notice):
 
 class _TargetNotice(_Notice):
     """Advice that applies only to the current configuration."""
+
+
+@dataclass(frozen=True, kw_only=True)
+class _HolderVerification(_TargetNotice):
+    holder: Holder | None
 
 
 class _TerminalFailure(_TargetNotice):
@@ -484,7 +490,12 @@ class _Row(QWidget):
         layout.addWidget(self.notice)
 
     def set_observation(
-        self, row: _RowData, *, grouped: bool = False, expanded: bool = True
+        self,
+        row: _RowData,
+        *,
+        update_to: str | None = None,
+        grouped: bool = False,
+        expanded: bool = True,
     ) -> None:
         state = _state(row)
         details = []
@@ -505,6 +516,10 @@ class _Row(QWidget):
                 details.append(f"Type: {_KINDS.get(row.kind, row.kind)}")
             if row.version:
                 details.append(f"Version: {row.version}")
+                if update_to:
+                    details.append(f"Update available: {update_to}")
+                    if row.state == "mismatch":
+                        when = f"{row.version} → {update_to}"
             if self._toggle is not None:
                 self._toggle.setChecked(expanded)
                 arrow = Qt.ArrowType.DownArrow if expanded else Qt.ArrowType.RightArrow
@@ -554,14 +569,17 @@ class _Row(QWidget):
             details = f"\n\n{self._information}" if self._information else ""
             why.setToolTip(_tooltip(why.accessibleName() + details))
 
-    def _show_information(self) -> None:
-        self._select(self.key)
+    def _details(self) -> Popover:
         if self._info_popup is None:
             title = {"tunnel": "Tunnel", "holder": "Holder", "route": "Connection"}
             self._info_popup = Popover(
                 self._info, f"{title[self.key[0]]} details", "Row details"
             )
-        self._info_popup.present(f"{self.key[1]}\n\n{self._information}")
+        return self._info_popup
+
+    def _show_information(self) -> None:
+        self._select(self.key)
+        self._details().present(f"{self.key[1]}\n\n{self._information}")
 
     def set_controls(
         self,
@@ -604,12 +622,22 @@ class _Row(QWidget):
         for button in self._buttons.values():
             self._control_layout.removeWidget(button)
             self._name_box.removeWidget(button)
+            if (
+                self._info_popup is not None
+                and button.parentWidget() is self._info_popup
+            ):
+                self._info_popup.dismiss()
+                self._info_popup.header.removeWidget(button)
             button.setDisabled(True)
             button.hide()
             button.deleteLater()
         self._buttons.clear()
         for spec in specs:
-            if spec.id == "why":
+            if spec.in_details:
+                popup = self._details()
+                button = _push(spec.label, popup)
+                popup.header.addWidget(button)
+            elif spec.id == "why":
                 button = InfoButton(self._info.parentWidget())
                 button.setAccessibleName(
                     f"Check why {_name(self.key)} is unavailable (no login)"
@@ -642,6 +670,8 @@ class _Row(QWidget):
 
     def _clicked(self, button: QPushButton, spec: Button, generation: int) -> None:
         if self._buttons.get(spec.id) is button and button.isEnabled():
+            if spec.in_details:
+                self._details().dismiss()
             self._trigger(self, spec, generation)
 
     def _reflow(self) -> None:
@@ -785,6 +815,7 @@ class Window(QMainWindow):
         self._config_notice: _Notice | None = None
         self._row_notices: dict[RowKey, _Notice] = {}
         self._busy: set[RowKey] = set()
+        self._verify_updates: dict[RowKey, str] = {}
         self._action_generations: dict[RowKey, int] = {}
         self._selected: RowKey | None = None
         self._collapsed: set[str] = set()
@@ -918,6 +949,8 @@ class Window(QMainWindow):
         menu_button.setFont(font)
         menu_button.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)
         menu = QMenu(menu_button)
+        font.setPointSizeF(max(15, font.pointSizeF() + 1))
+        menu.setFont(font)
         menu_button.setMenu(menu)
         self._refresh_menu = self._menu_action(menu, "Refresh", self.refresh, "Ctrl+R")
         self._diagnose_menu = self._menu_action(
@@ -925,6 +958,9 @@ class Window(QMainWindow):
         )
         self._menu_action(
             menu, "Settings...", lambda: settings.open_settings(self), "Ctrl+,"
+        )
+        self._menu_action(
+            menu, "Check for Updates...", lambda: updates.open_updates(self)
         )
         menu.addSeparator()
         self._menu_action(
@@ -1163,6 +1199,12 @@ class Window(QMainWindow):
             self._apply_palette()
 
     def _show_page(self, kind: str, *, focus: bool = False) -> None:
+        if self._stack.currentWidget() != self._pages[kind]:
+            # Group headers on Tunnels share their keys with rows on Holders.
+            if self._selected is not None:
+                self._select_row(None)
+            # Keep Qt from transferring focus to the first info button.
+            focus = True
         self._navigation_buttons[kind].setChecked(True)
         self._stack.setCurrentWidget(self._pages[kind])
         if focus:
@@ -1185,10 +1227,11 @@ class Window(QMainWindow):
 
     def _focus_current_row(self, key: RowKey | None) -> None:
         current = key if key in self._controls and self._targets_ready() else None
-        self._select_row(current)
         if current is None:
+            self._select_row(None)
             return
         self._show_page(current[0])
+        self._select_row(current)
         if current[0] == "tunnel":
             self._collapsed.discard(current[2])
             self._render_rows()
@@ -1255,7 +1298,11 @@ class Window(QMainWindow):
                     if row is None:
                         row = _Row(key, self._trigger, self._select_row)
                         self._rows[key] = row
-                    row.set_observation(data, grouped=grouped and key[0] == "tunnel")
+                    row.set_observation(
+                        data,
+                        update_to=self._update_version(key),
+                        grouped=grouped and key[0] == "tunnel",
+                    )
                     row.set_selected(key == self._selected)
                     self._render_controls(row)
                     if grouped and isinstance(data, Tunnel):
@@ -1280,6 +1327,7 @@ class Window(QMainWindow):
                 group.set_observation(
                     holder or Holder(name, "", "unreachable", None),
                     expanded=name not in self._collapsed,
+                    update_to=self._update_version(group.key),
                 )
                 group.set_selected(group.key == self._selected)
                 self._render_controls(group)
@@ -1364,7 +1412,17 @@ class Window(QMainWindow):
             and self.latest_snapshot.generation == self.poller.generation
         )
 
+    def _update_version(self, key: RowKey) -> str | None:
+        if self.latest_snapshot and any(
+            spec.id == "update"
+            for spec in self._controls.get(key, RowControls()).buttons
+        ):
+            return self.latest_snapshot.version
+        return None
+
     def _action_enabled(self, key: RowKey, operation: str) -> bool:
+        if self.actions.update_conflict(key, operation):
+            return False
         if _CONFIRM_OPERATIONS.get(key[0]) == operation:
             return (
                 self._confirmation_target(key, operation, self.poller.generation, None)
@@ -1675,6 +1733,7 @@ class Window(QMainWindow):
         self._blocked = False
         self._status_error = False
         self._controls = buttons(snapshot)
+        self._verify_holder_updates(snapshot)
         self._drop_offers()
         notice = (
             None
@@ -1685,10 +1744,34 @@ class Window(QMainWindow):
             self._status_notice = notice
         self._render_rows()
 
+    def _verify_holder_updates(self, snapshot: Snapshot) -> None:
+        for key, version in list(self._verify_updates.items()):
+            if self.actions.busy(key) or self.poller.refresh_pending(key):
+                continue
+            del self._verify_updates[key]
+            row = snapshot.holders.get(key[1])
+            verified = (
+                row is not None and row.state == "running" and row.version == version
+            )
+            message = (
+                f"Verified TunnelHolder {version} on {key[1]}."
+                if verified
+                else f"Could not verify TunnelHolder {version} on {key[1]}."
+            )
+            self.log.append(message)
+            self._row_notices[key] = _HolderVerification(
+                message, error=not verified, holder=row
+            )
+
     def _poll_failed(self, result: Result) -> None:
         if self._quitting:
             return
         self._dismiss_connection_prompt()
+        for key in self._verify_updates:
+            if not self.actions.busy(key):
+                message = f"Waiting for a successful status check to verify {key[1]}."
+                self.log.append(message)
+                self._row_notices[key] = _TargetNotice(message, error=True)
         if result.envelope is not None:
             self._version = result.envelope["tunnelholder"]
         self._blocked = self._blocked or result.failure in _COMPATIBILITY_ERRORS
@@ -1710,6 +1793,7 @@ class Window(QMainWindow):
         if self._quitting:
             return
         if not current:
+            self._verify_updates.clear()
             self._dismiss_connection_prompt()
             self._drop_offers(all_offers=True)
             self._select_row(None)
@@ -1719,6 +1803,12 @@ class Window(QMainWindow):
     def _drop_offers(self, *, all_offers: bool = False) -> None:
         for key, notice in list(self._row_notices.items()):
             if all_offers and isinstance(notice, _TargetNotice):
+                del self._row_notices[key]
+            elif (
+                isinstance(notice, _HolderVerification)
+                and self.latest_snapshot is not None
+                and self.latest_snapshot.holders.get(key[1]) != notice.holder
+            ):
                 del self._row_notices[key]
             elif (
                 all_offers
@@ -1803,12 +1893,13 @@ class Window(QMainWindow):
 
     def _confirmation_target(
         self, key: RowKey, operation: str, generation: int, offer: _Offer | None
-    ) -> tuple[Tunnel | Route, Holder | None] | None:
+    ) -> tuple[Tunnel | Route | Holder, Holder | None] | None:
         snapshot = self.latest_snapshot
         if (
             snapshot is None
             or not self._targets_ready()
             or isinstance(self._status_notice, _PollFailure)
+            or self.actions.update_conflict(key, operation)
             or generation != snapshot.generation
             or self.actions.busy(key)
             or self.actions.refresh_pending(key)
@@ -1822,6 +1913,9 @@ class Window(QMainWindow):
             notice = self._row_notices.get(key)
             if notice is None or notice.offer is not offer:
                 return None
+        if key[0] == "holder":
+            target = snapshot.holders.get(key[1])
+            return (target, None) if target is not None else None
         if key[0] == "route":
             route = snapshot.routes.get(key[1])
             return (route, None) if route is not None else None
@@ -1862,7 +1956,19 @@ class Window(QMainWindow):
         dialog.setModal(False)
         dialog.setTextFormat(_PLAIN)
         target, holder = selection
-        if isinstance(target, Tunnel):
+        version = self._update_version(key)
+        if isinstance(target, Holder):
+            dialog.setObjectName("updateHolderPrompt")
+            dialog.setWindowTitle("Update holder?")
+            dialog.setText(
+                f'Update "{target.name}" from {target.version} to {version}?'
+            )
+            warning = "Update all clients first to avoid incompatibility."
+            if target.kind == "lima":
+                warning += " Lima dependencies and Tailscale may also update."
+            dialog.setInformativeText(warning)
+            label = "Update"
+        elif isinstance(target, Tunnel):
             dialog.setObjectName("disconnectPrompt")
             dialog.setWindowTitle("Disconnect tunnel?")
             dialog.setText(f'Disconnect "{target.name}" on "{target.holder}"?')
@@ -1883,10 +1989,15 @@ class Window(QMainWindow):
             )
             label = "Close connection"
         confirm = dialog.addButton(label, QMessageBox.ButtonRole.DestructiveRole)
-        keep = dialog.addButton("Keep connected", QMessageBox.ButtonRole.RejectRole)
+        keep = dialog.addButton(
+            "Cancel" if isinstance(target, Holder) else "Keep connected",
+            QMessageBox.ButtonRole.RejectRole,
+        )
         dialog.setDefaultButton(keep)
         dialog.setEscapeButton(keep)
-        prompt = _ConnectionPrompt(dialog, generation, operation, target, holder, offer)
+        prompt = _ConnectionPrompt(
+            dialog, generation, operation, target, holder, offer, version
+        )
         self._connection_prompt = prompt
 
         def answered(_result: int) -> None:
@@ -1916,6 +2027,10 @@ class Window(QMainWindow):
             return False
         target, holder = selection
         previous = prompt.target
+        if isinstance(previous, Holder):
+            return target == previous and prompt.version == self._update_version(
+                previous.key
+            )
         if isinstance(previous, Route) and isinstance(target, Route):
             # A decrease can reveal a new master when the status omits its PID.
             if replace(target, age=previous.age) != previous:
@@ -1969,6 +2084,8 @@ class Window(QMainWindow):
             return
         if accepted:
             self._action_generations[key] = generation
+            if button_id == "update" and self.latest_snapshot:
+                self._verify_updates[key] = self.latest_snapshot.version
             self._clear_action_failures()
 
     def _clear_action_failures(self) -> None:
@@ -1994,6 +2111,16 @@ class Window(QMainWindow):
             return
         # A result can arrive before the watcher reports a save.
         self._watch_changed()
+        if button_id == "update":
+            self.log.append(f"Update {key[1]} · {result.message}")
+            if result.stdout.strip():
+                self.log.append(result.stdout.strip())
+            if result.ok and key in self._verify_updates:
+                self._store_notice(
+                    key, _TargetNotice("Verifying holder update...", error=False)
+                )
+                return
+            self._verify_updates.pop(key, None)
         if button_id == "why" and generation != self.poller.generation:
             self._render_rows()
             return

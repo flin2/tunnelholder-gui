@@ -82,6 +82,10 @@ def holder_start(name: str) -> Invocation:
     return _command("holder start", _name(name))
 
 
+def holder_update(name: str) -> Invocation:
+    return _command("holder update", _name(name), json=False)
+
+
 def holder_stop(name: str) -> Invocation:
     return _command("holder stop", _name(name))
 

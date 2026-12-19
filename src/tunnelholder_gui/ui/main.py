@@ -1,5 +1,6 @@
 """Start the TunnelHolder desktop application."""
 
+import os
 import sys
 from collections.abc import Callable, Sequence
 
@@ -8,7 +9,7 @@ from PySide6.QtWidgets import QApplication, QMenu, QSystemTrayIcon
 
 from ..handoff import Terminal
 from ..model import Overall, RowKey, Snapshot, overall
-from . import diagnose
+from . import diagnose, updates
 from .app_icon import make_app_icon
 from .mac_menu import MacMenu
 from .notify import Notifications
@@ -46,6 +47,9 @@ class DesktopWindow(Window):
         configure_settings_names()
         self.settings = Settings()
         super().__init__(program=program, terminal_provider=self._choose_terminal)
+        self._dock_close = QTimer(self)
+        self._dock_close.setSingleShot(True)
+        self._dock_close.timeout.connect(self._finish_dock_close)
         self.settings = read_settings(self.log.append)
         self.poller.set_interval(self.settings.poll_interval)
 
@@ -64,8 +68,6 @@ class DesktopWindow(Window):
         self.set_tray_note_visible(not available)
         if self.tray is not None:
             self._tray_menu = QMenu(self)
-            if QApplication.platformName() == "cocoa":
-                self._configure_mac_menu_bar()
             self._tray_state: tuple[Overall, bool] | None = None
             self._tray_menu.aboutToShow.connect(self._watch_changed)
             self.tray.setContextMenu(self._tray_menu)
@@ -80,6 +82,40 @@ class DesktopWindow(Window):
             self.tray.show()
         self._notifications = Notifications(self)
 
+    def showEvent(self, event) -> None:
+        if (
+            not event.spontaneous()
+            and self.tray is not None
+            and QApplication.platformName() == "cocoa"
+        ):
+            self._configure_mac_menu_bar()
+        super().showEvent(event)
+
+    def hideEvent(self, event) -> None:
+        super().hideEvent(event)
+        # Closing hides the window explicitly. Minimizing must keep its Dock tile.
+        if (
+            self.isHidden()
+            and not self._quitting
+            and self.settings.show_in_dock
+            and self.tray is not None
+            and QApplication.platformName() == "cocoa"
+        ):
+            import AppKit
+
+            app = AppKit.NSApplication.sharedApplication()
+            if app.isActive():
+                # Let AppKit switch menu bars before removing our Dock tile.
+                # The status item lives in the separate menu process.
+                app.hide_(None)
+                self._dock_close.start(100)
+            else:
+                self._configure_mac_menu_bar()
+
+    def _finish_dock_close(self) -> None:
+        if self.isHidden() and not self._quitting and self.tray is not None:
+            self._configure_mac_menu_bar()
+
     def _menu_unavailable(self) -> None:
         self.set_close_hides(False)
         self.set_tray_note_visible(True)
@@ -91,12 +127,18 @@ class DesktopWindow(Window):
         import AppKit
 
         app = AppKit.NSApplication.sharedApplication()
-        show_in_dock = self.tray is None or self.settings.show_in_dock
+        show_in_dock = self.tray is None or (
+            self.settings.show_in_dock and not self.isHidden()
+        )
         policy = (
             AppKit.NSApplicationActivationPolicyRegular
             if show_in_dock
             else AppKit.NSApplicationActivationPolicyAccessory
         )
+        if not self.isHidden():
+            self._dock_close.stop()
+            if app.isHidden():
+                app.unhideWithoutActivation()
         app.setActivationPolicy_(policy)
         if show_in_dock:
             QTimer.singleShot(0, self, _mac_dock_icon)
@@ -109,9 +151,7 @@ class DesktopWindow(Window):
             )
 
     def _mac_reopen(self) -> None:
-        if (self.tray is None or self.settings.show_in_dock) and (
-            self.isHidden() or self.isMinimized()
-        ):
+        if self.isHidden() or self.isMinimized():
             self._open_from_tray()
 
     def _choose_terminal(self) -> Terminal | None:
@@ -239,14 +279,13 @@ class _Application(QApplication):
 
 
 def run(argv: Sequence[str] | None = None) -> int:
-    if sys.platform == "darwin":
-        configure_settings_names()
-        if read_settings().show_in_dock:
-            from .mac_dock import run_in_bundle
+    # Start with the correct identity even if the Dock is enabled later.
+    if sys.platform == "darwin" and os.getenv("QT_QPA_PLATFORM", "cocoa") == "cocoa":
+        from .mac_dock import run_in_bundle
 
-            result = run_in_bundle()
-            if result is not None:
-                return result
+        result = run_in_bundle()
+        if result is not None:
+            return result
     app = _Application([sys.argv[0], *(sys.argv[1:] if argv is None else argv)])
     app.setWindowIcon(make_app_icon())
     if sys.platform == "linux":
@@ -260,6 +299,7 @@ def run(argv: Sequence[str] | None = None) -> int:
         app.quit_request = window._quit_from_tray
         helper.stopped.connect(app.helper_stopped)
     window.show()
+    updates.report_failure(window)
     if helper is not None and app.platformName() == "cocoa":
         from .mac_reopen import handle_reopen
 

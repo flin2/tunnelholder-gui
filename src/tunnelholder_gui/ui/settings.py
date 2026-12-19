@@ -187,7 +187,7 @@ def open_settings(window: "DesktopWindow") -> None:
             dock.setChecked(current.show_in_dock)
             form.addRow(dock)
             hint = QLabel(
-                "Restart to update the Dock name.",
+                "Closing the window hides the Dock icon. Reopen from the menu bar.",
                 dialog,
             )
             hint.setWordWrap(True)

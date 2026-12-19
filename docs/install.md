@@ -46,9 +46,13 @@ th-gui
 
 The [application icon](app-icon.png) shows a navy "Th" with a violet dot.
 
+On macOS, run `th-gui --install-app` once to create `~/Applications/TunnelHolder.app`. Search for **TunnelHolder** in Spotlight or open the app in Finder. The launcher uses the installed GUI environment. If you change Python versions or move that environment, move the old app to the Trash and run the command again. Spotlight launches without your shell startup files, so use the terminal if you depend on shell-specific environment variables.
+
+The menu bar or tray shows **Th** during normal use. Tunnels can be disconnected and holders can be unreachable. Open the menu to see individual states. A triangle means a tunnel is degraded, an octagon means a holder version mismatch, and a square with an exclamation mark means the status check failed. A small clock marks an action in progress.
+
 On macOS, TunnelHolder starts in the menu bar by default. A separate helper keeps the menu available over full-screen apps in both Dock modes.
 
-- To add a Dock icon, choose **Menu** > **Settings...**, select **Show in Dock** and click **Apply**. Quit and reopen TunnelHolder to update the Dock name. With a framework build of Python, Dock mode uses a temporary app bundle for the session.
+- To add a Dock icon, choose **Menu** > **Settings...**, select **Show in Dock** and click **Apply**. Closing the window hides the Dock icon and keeps TunnelHolder running in the menu bar. Choose **Open TunnelHolder** there or reopen the app from Spotlight to restore the window and Dock icon. Minimizing keeps the icon visible.
 - While the menu is open, the window continues refreshing. If a target changes or status becomes unavailable, TunnelHolder ignores the outdated action. Reopen the menu to see the latest status before trying again.
 - If the helper repeatedly fails, TunnelHolder restores the window and switches to window-only mode for the session. Your saved Dock preference stays the same.
 
@@ -73,7 +77,7 @@ If you move the file, click **Refresh** and reopen the popup to see the current 
 
 ## Manage tunnels and connections
 
-In **Tunnels**, use the **Holder** / **List** switch to change views. In the [grouped view](tunnels.png), click the arrow by a holder to collapse or expand its group. The [list view](tunnels-list.png) shows the holder beside each tunnel name. The selection bar follows the row when you open its details or use a control. On macOS the menu bar shows the same status symbols to the left of holder and tunnel names. A circled check means running or up, and a circled minus means stopped or down.
+In **Tunnels**, use the **Holder** / **List** switch to change views. In the [grouped view](tunnels.svg), click the arrow by a holder to collapse or expand its group. The [list view](tunnels-list.svg) shows the holder beside each tunnel name. The selection bar follows the row when you open its details or use a control. Switching sidebar tabs clears the selection. On macOS the menu bar shows the same status symbols to the left of holder and tunnel names. A circled check means running or up, and a circled minus means stopped or down.
 
 Tunnel controls follow the kind reported by the CLI. AnyConnect and GlobalProtect offer **Connect**, **Disconnect**, and **Reconnect** according to their current state and holder availability. Tailscale has connect and disconnect controls on Lima. Manage Tailscale directly on SSH and local holders. OpenVPN and other kinds outside GUI control are read-only. Stop a running tunnel before changing its kind under the same name, because the CLI reports the newly configured kind even if the old process still runs. [Tunnel commands](https://github.com/flin2/tunnelholder/blob/main/docs/tunnels.md)
 
@@ -111,6 +115,16 @@ The same confirmation appears when you retry **Disconnect** or **Close** with **
 
 ## Upgrade or uninstall
 
+If you have 0.1.1, start with the [manual upgrade](#manual-upgrade). The update dialog is available from 0.1.2.
+
+Choose **Menu** > **Check for Updates...** to compare the installed GUI and its bundled CLI with stable releases on PyPI. The check filters by Python version and the CLI series the current GUI supports. It runs only when you open the dialog. When a newer version is available for a supported uv or pipx installation, click **Update and Restart**. Finish any running actions first. TunnelHolder closes the window and menu, upgrades its tool environment using the original installer, verifies the versions and setup, then reopens. The standalone CLI, remote holders and established tunnels are left alone.
+
+If the installer fails, TunnelHolder tries to reopen and explain the failure. If it cannot restart, run `th-gui --check` in a terminal and reinstall with the original package manager if needed. Settings and configuration are stored separately.
+
+### Manual upgrade
+
+Choose **Show Command** to reveal the command, then **Copy command**. If the GUI cannot identify its installer, select the tool you used. For pinned or custom installations, review the original installation options before upgrading.
+
 Choose **Menu** > **Quit** before upgrading or uninstalling. Use the same tool manager you used to install the GUI. Upgrade with uv by running the following in a terminal on your desktop. Expect uv to update the GUI and the check to report the resulting setup.
 
 ```sh
@@ -124,6 +138,25 @@ If you installed with pipx, run the following in a terminal on your desktop. Exp
 pipx upgrade tunnelholder-gui
 th-gui --check
 ```
+
+### Update shared holders
+
+Update every client that uses the holder first. If you installed a standalone CLI separately, run `uv tool upgrade tunnelholder` or `pipx upgrade tunnelholder` and check `th --version`. Compare it with the bundled CLI shown by `th-gui --check`. An older client can reinstall its own version on a shared holder.
+
+In **Holders**, an older SSH or Lima holder with a version mismatch shows **Update** beside the current and target versions. For an older holder that still works, click **ⓘ** to find **Update**. Review the target and confirm. The GUI runs `th holder update NAME` using its bundled CLI. Lima provisioning can also change guest dependencies and Tailscale. The SSH holder executable is separate from any standalone CLI installed on that machine.
+
+After the command, the GUI checks that the holder reports the target version and a running state. Check **Log** for failures. If verification fails, refresh and check the holder's connectivity. The GUI only offers updates for recognized older versions. For a local holder, update the local installation. For a stopped or unreachable holder, restore connectivity first.
+
+Run the standalone CLI in a terminal, substituting your holder name for `office`. Expect the update to report the installed version and the status to show the matching version and interface.
+
+```sh
+th holder update office
+th holder status office
+```
+
+### Uninstall
+
+On macOS, if you used `th-gui --install-app`, quit TunnelHolder and move `~/Applications/TunnelHolder.app` to the Trash. The tool manager does not remove this launcher.
 
 Uninstall the GUI with your original tool manager to remove the `th-gui` executable and its tool environment. Your GUI settings and TunnelHolder configuration and state are retained. Use the separate [TunnelHolder removal guide](https://github.com/flin2/tunnelholder/blob/main/docs/quick-start.md#upgrade-or-remove) if you also want to remove its configuration, aliases, or holders.
 

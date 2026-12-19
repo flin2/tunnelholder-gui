@@ -92,6 +92,9 @@ class TunnelHolderMenu(NSObject, protocols=[objc.protocolNamed("NSMenuDelegate")
         emit("applying", update["revision"])
         self.revision = update["revision"]
         menu = A.NSMenu.alloc().initWithTitle_("TunnelHolder")
+        menu.setFont_(
+            A.NSFont.menuFontOfSize_(max(15, A.NSFont.menuFontOfSize_(0).pointSize()))
+        )
         menu.setAutoenablesItems_(False)
         menu.setDelegate_(self)
         icons = {}

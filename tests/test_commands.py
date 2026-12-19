@@ -34,6 +34,7 @@ _INVOCATIONS = [
         False,
     ),
     (commands.holder_start("vm"), "holder start", "holder start vm --json", False),
+    (commands.holder_update("vm"), "holder update", "holder update vm", False),
     (commands.holder_stop("vm"), "holder stop", "holder stop vm --json", False),
     (
         commands.master_up("cluster-vm"),
@@ -98,6 +99,7 @@ def test_names_are_validated_in_every_argument(bad):
         (commands.tunnel_down, (bad, "vm")),
         (commands.tunnel_down, ("campus", bad)),
         (commands.holder_start, (bad,)),
+        (commands.holder_update, (bad,)),
         (commands.holder_stop, (bad,)),
         (commands.master_up, (bad,)),
         (commands.master_down, (bad,)),

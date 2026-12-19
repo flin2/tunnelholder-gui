@@ -974,6 +974,25 @@ def test_stable_key_and_focus_after_reordering(start, qtbot):
     assert result.args[0] == _OFFICE and down["argv"] in _calls(log)
 
 
+def test_switch_to_holders_clears_group_selection(start, qtbot):
+    window, _ = start(recorded_call("status-campus-up", repeat=True))
+    with qtbot.waitSignal(window.poller.polled, timeout=_TIMEOUT):
+        pass
+    header = window.findChild(QWidget, "group:holder:vm")
+    holder = _row(window, ("holder", "vm"))
+    qtbot.mouseClick(header.findChild(QToolButton), Qt.MouseButton.LeftButton)
+    assert header.property("selected")
+    _button(window, "Holders").click()
+    assert window.focusWidget() is _button(window, "Holders")
+    assert window._selected is None
+    assert not holder.property("selected")
+    assert not header.property("selected")
+    _button(window, "Tunnels").click()
+    window.focus_row(("holder", "vm"))
+    assert window.focusWidget() is holder
+    assert holder.isVisible() and holder.property("selected")
+
+
 def test_show_requests_poll_and_focus_row_reveals_collapsed_group(start, qtbot):
     status = recorded_call("status-campus-up", repeat=True)
     envelope = json.loads(status["stdout"])
@@ -1234,6 +1253,8 @@ def test_compact_rows_keep_names_and_information_usable(start, qtbot, larger_fon
     assert cluster.findChild(QLabel, "rowTitle").text() == "cluster"
     assert "<b>campus" not in _text(cluster)
     route_info = cluster.findChild(QPushButton, "rowInfo")
+    assert window.focusWidget() is _button(window, "Connections")
+    assert window._selected is None
     assert "&lt;b&gt;campus &amp; lab&lt;/b&gt;" in route_info.toolTip()
     qtbot.mouseClick(route_info, Qt.MouseButton.LeftButton)
     assert cluster.property("selected") and not row.property("selected")
@@ -1242,6 +1263,10 @@ def test_compact_rows_keep_names_and_information_usable(start, qtbot, larger_fon
     assert "Destination: <b>campus & lab</b>" in detail and "Via: office" in detail
     qtbot.keyClick(popup.focusWidget(), Qt.Key.Key_Escape)
     assert not popup.isVisible()
+    _button(window, "Tunnels").click()
+    _button(window, "Connections").click()
+    assert not cluster.property("selected")
+    assert window.focusWidget() is _button(window, "Connections")
     assert _calls(log) == [["config", "path", "--json"], ["status", "--json"]]
     assert window.size().toTuple() == (660, 435)
 
@@ -1255,6 +1280,7 @@ def test_view_switch_click_drag_keyboard_and_selection(start, qtbot):
     flat = _button(window, "List")
     menu = window.findChild(QToolButton, "windowMenu")
     assert menu.font().pointSizeF() > _button(window, "Refresh").font().pointSizeF()
+    assert menu.menu().font().pointSizeF() >= 15
     assert 28 <= by_holder.height() <= 35
     assert by_holder.width() == flat.width()
     assert by_holder.isChecked() and not flat.isChecked()

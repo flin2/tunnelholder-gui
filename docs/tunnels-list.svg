@@ -1,0 +1,147 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" width="940" height="560" viewBox="0 0 940 560">
+ <title>TunnelHolder — tunnel list in dark mode</title>
+ <g font-family="Helvetica Neue,Arial,sans-serif" font-size="14.6667" stroke-linejoin="bevel" stroke-linecap="square" fill-rule="evenodd">
+  <rect fill="#1f252d" x="0" y="0" width="940" height="121" />
+  <rect fill="#1f252d" x="0" y="121" width="172" height="391" />
+  <rect fill="#1f252d" x="926" y="121" width="14" height="391" />
+  <rect fill="#1f252d" x="0" y="512" width="940" height="48" />
+  <rect fill="#151a20" x="0" y="0" width="940" height="560" />
+  <rect fill="#212832" x="0" y="0" width="940" height="46" />
+  <rect fill="#414951" x="0" y="45" width="940" height="1" />
+  <text fill="#eef2f6" font-weight="600" x="14" y="28.6875">TunnelHolder</text>
+  <text fill="#eef2f6" x="612.3281" y="28.5313">Refresh</text>
+  <text fill="#eef2f6" x="690.4844" y="28.5313">Diagnose</text>
+  <text fill="#eef2f6" x="796.2188" y="28.5313">Log</text>
+  <path fill="#151a20" d="M4,0.5 L68,0.5 C69.933,0.5 71.5,2.067 71.5,4 L71.5,27 C71.5,28.933 69.933,30.5 68,30.5 L4,30.5 C2.067,30.5 0.5,28.933 0.5,27 L0.5,4 C0.5,2.067 2.067,0.5 4,0.5 " transform="translate(854 7)" />
+  <rect fill="#414951" x="858" y="37" width="64" height="1" />
+  <path fill="none" stroke="#414951" d="M4,30.5 C3.0335,30.5 2.1585,30.1082 1.52513,29.4749 " transform="translate(854 7)" />
+  <path fill="none" stroke="#414951" d="M68,30.5 C68.9665,30.5 69.8415,30.1082 70.4749,29.4749 " transform="translate(854 7)" />
+  <rect fill="#414951" x="925" y="11" width="1" height="23" />
+  <path fill="none" stroke="#414951" d="M70.4749,1.52513 C71.1082,2.1585 71.5,3.0335 71.5,4 " transform="translate(854 7)" />
+  <path fill="none" stroke="#414951" d="M70.4749,29.4749 C71.1082,28.8415 71.5,27.9665 71.5,27 " transform="translate(854 7)" />
+  <rect fill="#414951" x="854" y="11" width="1" height="23" />
+  <path fill="none" stroke="#414951" d="M1.52513,1.52513 C0.891751,2.1585 0.5,3.0335 0.5,4 " transform="translate(854 7)" />
+  <path fill="none" stroke="#414951" d="M0.5,27 C0.5,27.9665 0.891751,28.8415 1.52513,29.4749 " transform="translate(854 7)" />
+  <rect fill="#414951" x="858" y="7" width="64" height="1" />
+  <path fill="none" stroke="#414951" d="M1.52513,1.52513 C2.1585,0.891751 3.0335,0.5 4,0.5 " transform="translate(854 7)" />
+  <path fill="none" stroke="#414951" d="M70.4749,1.52513 C69.8415,0.891751 68.9665,0.5 68,0.5 " transform="translate(854 7)" />
+  <text fill="#eef2f6" font-size="16" x="869.8594" y="28.4063">Menu</text>
+  <rect fill="#212832" x="0" y="46" width="154" height="476" />
+  <rect fill="#414951" x="153" y="46" width="1" height="476" />
+  <path fill="#21363b" d="M4,0.5 L132,0.5 C133.933,0.5 135.5,2.067 135.5,4 L135.5,30 C135.5,31.933 133.933,33.5 132,33.5 L4,33.5 C2.067,33.5 0.5,31.933 0.5,30 L0.5,4 C0.5,2.067 2.067,0.5 4,0.5 " transform="translate(9 62)" />
+  <image fill="none" stroke="#eef2f6" x="17" y="71" width="16" height="16" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAACXBIWXMAAA7EAAAOxAGVKw4bAAACQklEQVRYhe2WT0sbURTFf/fREQQRBOnK1qXEsYJgC2bTL+Cq5Bto4zpQuilduOiiK9cG/QSGfIxkodDWMBF3xboqLkoJCI6800UyaRIjzZ+Ji7YHZnhvuDP3cO+75wz8x78O6/tUsq2zs6cu9hsAPnDVw0zmAjNNnED+5HyeIN6X8aorUJSJg53i+tLVxAjkT87nNRV/Ahbuib+0m2AtTRKuvZKMIN7vSB6ZtGvSLhC1ni0QxPtI/Vs3Atof2qrXF92t/5okn2n8fL6XzV4DFCqV6cbM7DEQApjjg6QfnR8SmHmeCff9YHX5LWZ+EAKPkoWL/UZCx6RSkhxgL5u93v5cq5uzEECed73Hx1o3Q2yf1jmAN4MQcH8OGR7m/ONBY9sV8IGruttm1WSWK1QqH7ta4Gz5d4K7LQBeItsEENSGJnCYyVzkT6Nya/zCxszscf5LrQTQMMuR9F+Ui2H4vlcTXtdqAJsABgPrRZsAZuLkfIep+AXNSQhlzZ534JI42ElTkLrOQHF96cpugjUT5d5AE+W0NQA6K9BBAimXj6InXtoAcGbVYhh+m4QU3yEAgJmKcEHzmigmMoYPT0AywVx7C3ODyvXYmj6ue45FIA33HL0FfdxTXkfyOmII9xy5AkO652JxZaXvRI1cgeR3Dfq7p0mlZJ/oSaoE0sLIBHzgqsm65Z7Tyb5QqUyraWDNJGbV3vcTjD4FkuVPo1LH+EVJ2dXrnqth7j4Z7y/FgyAl9xzrDKThnun83Ur2UO759+EXQCIiFuL4H7AAAAAASUVORK5CYII=" />
+  <text fill="#65d2d4" font-weight="600" x="37" y="84.6875">Tunnels</text>
+  <image fill="none" stroke="#eef2f6" x="17" y="110" width="16" height="16" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAACXBIWXMAAA7EAAAOxAGVKw4bAAABaElEQVRYhe2VMU8CMRiG36/Xc3KQVWIcRQ2ROMPPkB/gQJiY1SPRREyYmQyDu/gzYDZnCEE2E6LrLQwm1/I5yJ0lOVwsOth3uva+9Hnb+3ov8N9FWZP1MMwrzysTsGMDwsBUaj24LZVevzVw0ut5W4WDcwCXAKQNuCFFzFfRZNx+qFZ1MinMitze/hmA6zXAAUAyUWvBSJWeQD0M81rIlwV8RkQdxjyyQSaIHDM3AGwCUFrJ3bvjwhtg7FR5Xpn4c0xEnW7xMLABT1QbjsDMFwCk8OMKgHvA+ARmw9nauSlzTZMlsst/T85AaoCBafJMEDnbIHNNk5XeAqn1QAupAEhmbtSGI2vNaFxDAFDz2O9/vTNUexoGTNSyAV1phrnZPSreJOOlHogm4zYxNwGoNbAVMwfRZNxeMpRVefr4vC38uGIzjOax30/+fqYyb8GGeM809hOtWtOloUtDl4bOgEtDl4Z/noZOH42Y4mYsneOdAAAAAElFTkSuQmCC" />
+  <text fill="#eef2f6" x="37" y="123.5313">Holders</text>
+  <image fill="none" stroke="#eef2f6" x="17" y="149" width="16" height="16" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAA/0lEQVRYhe2WTQ6CMBSEZziJe6rew+gKvQGuDddwY1jLDdCt95CIa0/ic4EY+RXFQoydXZum8/X9NA8wMvp3sbAjQjeKHQAIRvYepOgEsPIbbhQ7JEIS4fIUbyBShNQJkJFgpRuiAJCEHX5XEOWXijAxxerppL9Vtvftmqh+VUcQ9WHtAOJ1XjVDNCusEgiBHIKhmoG8tgGob8NUpGyV7cGyHt1BcOJG53Ub8+YAqaTVY0v1AymoKMJgqKZtzZOrPjDvpg17/Yh6/YrfMb/PDrRk0MRMrrzkZ4wCgHs8zUmEL83LzjaBECyCsdql6/ou0BT2rEVe74xkX0iBkZHRDegPuWO7AZ9ZAAAAAElFTkSuQmCC" />
+  <text fill="#eef2f6" x="37" y="162.5313">Connections</text>
+  <image fill="none" stroke="#eef2f6" x="17" y="188" width="16" height="16" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAACXBIWXMAAA7EAAAOxAGVKw4bAAACbElEQVRYhe2VP2gUURDGf/OIQfCE2AiWh4VI1otNglUCxj8gWGhMYxXIXWEVgqA2WolCIEpAsMgJqbQ4xUJIIRFiGkGbZPO2CAhXWrrgCSHKjsXuJZvNXi63WW3M1723873vezPzZuF/h+R10Fi9fri70RhUzKnw4GBto1BYmisW1/+qgVFru3sC7gC3gZ7EZx+Y9g1TNcfZyN3ALdc99hvzFhhqE/qxi+Da81Lpe24Gopu/j4kHwAIqbniyloALgGma8A2XkpnoymogSntT/CuGm7OO8yUeU7G2n4BXwElgKOI8jMdkysBYvX740I+f3whrHmA4lxRvYnzZDhjDJ8JM+L+OHjkRb0yTRmqH7kZjkK2GW2glDvDirPMZ+BAteyLuJjIZaD61cBHVfFeCrKRysxrIE5kMCMHa1kJL7Qnal8rNamCjUFgiHDKocrHs2nuopjb0+LIdAIajpR9x92dgrlhcV3gCIIIIPC6veneTcRVr+43hZUxnOjmas80BVZFV7/j2PR5VXHt+s+FE+wgYjokv+oap5FGdzwFVqVjvKcpEB6zFLoLraaO4sxKkiz9TeEDUEwn4wH3fcDlNHDrJQJq4MDPr9E4iovn8jlWl7HojANVS7xtENNo35VX7TpAraeJ7vkQKtpWg7HojItREqIW3VUFVdogbk4s47PYKlImK9UAMxMUBNNiv7iZ2lGDPHZ5TCXY2YSsTxsygAfF9VUarfc7r/RhIL4GYbWlWdL7ae3oSoGI9OpwBu6JtCRSdr55xriISNGNSX0oeBsor9oYItdjX3Lq9FVpPwn8gHsrEkXN6D3CAveAP+EMUl8EiS3sAAAAASUVORK5CYII=" />
+  <text fill="#eef2f6" x="37" y="201.5313">Keys</text>
+  <text fill="#eef2f6" font-size="22.2933" font-weight="600" x="172" y="82.8281">Tunnels</text>
+  <text fill="#adb1b6" x="172" y="107.0313">2 up · 1 degraded</text>
+  <path fill="#22272d" stroke="#3c4147" stroke-linecap="round" d="M0.5,15 C0.5,6.99187 6.99187,0.5 15,0.5 L123,0.5 C131.008,0.5 137.5,6.99187 137.5,15 C137.5,23.0081 131.008,29.5 123,29.5 L15,29.5 C6.99187,29.5 0.5,23.0081 0.5,15 " transform="translate(788 71)" />
+  <path fill="#151a20" stroke="#325c61" stroke-linecap="round" d="M71.4975,15 C71.4975,8.37258 76.87,3 83.4975,3 L122.997,3 C129.625,3 134.997,8.37258 134.997,15 C134.997,21.6274 129.625,27 122.997,27 L83.4975,27 C76.87,27 71.4975,21.6274 71.4975,15 " transform="translate(788 71)" />
+  <text fill="#eef2f6" x="800.1563" y="91.5313">Holder</text>
+  <text fill="#65d2d4" font-weight="600" x="879" y="91.6875">List</text>
+  <rect fill="#1f252d" x="172" y="121" width="754" height="391" />
+  <rect fill="#151a20" x="172" y="121" width="754" height="391" />
+  <text fill="#eef2f6" font-weight="600" x="184" y="145.6875">campus</text>
+  <text fill="#adb1b6" x="247" y="145.5313">· vm</text>
+  <image fill="none" stroke="#eef2f6" x="330" y="132" width="16" height="16" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAD9klEQVRYhe2XzU+UVxTGf+fOABJkY6IQB9xANBH/AlmoKQLRhA3hQzeaIrJRsUbcmWHojlKCH5vy0egGdSZsSCCANOgC/gIw0chGGFprVyJBysw9XcwdOzAzMLTTdNGe1X3vfd7zPO/9Os8L//WQvYBVVYaeTVWox1SpainKYZdlRUSWJGqnW5qqF0REsyqgNziXXyCfrovSAhzdBf5GhaE13f/gVuPJ9b8toD802awq3QKlCd3rirwT9BcARYoFPQLkxwEKSyJ652pDzdO/JMA/M+Mt+W3ze1VuuK6IKI+sIbRREHl549y5jUT8/fHxvLw17yljaVDhMuB1Q/fCB3NuB86ciWQswD8z4/V92BwB6lzXmMHevNJY+3anr4nHYHCi3GL6gPOuazR8MKc+lQiTKoHvw2ZPAnlXeGG2LlNygCuNtW/DC7N1QJfrqjv86+/fpcImzUB/aLIZlSdx8quN1f50RAPD00U2L2La6mt/TosJTXWpcjfGphe274ktM9AbnMtXlW73OBZemA3sRK5euyhRs/jjk8nSdLjl+dlOYAxAVbp7g3P5ieNbBBTIp+tut0fUetoDgYBNlzjTCAQC1mBvAhGB0kJWr6UUoKrizjmiPGpr/mpxp8StF6veS8SUqceWfX2hZmknrNs/jwEspkVVvyx9/Kgw9GyqAiNHAawhlMnXtV6sep8JDgCVEKItgh4bGJk8DixA4gx4TJVrrm8URF5mknNgeLpoYHi6KBPs58LNF8A6gKjnbLw/cQlKARR5t/2SSUeuXruoXruYiQiXM7ZUVkuSBMQLS/x63S2iubYUKAAKXHvXEHBXN75kAf9S/ClAWIFYYfmnyBSKY1SEkwSIyFJsUI/cHx/Pyza5yxlbKiPLyQKidto18/PWvKeyLWDfas5pXLlWiT5PEtDSVL0AvAEwloZsC0C0AUCR1631Na+SBIiIqjAUU8jlH57+VJYt7sHgRDlwKUZohxIt25ZTsKb7H2jsrHrFRO/5/f70pyRiN1O2t4Xf7zfOG3gVllYpfJg4voXgVuPJdRG94x7P+yoq05biA+bjPKI9iPYcMB/n0+FKTlR24oyJQTu2+8SUjqg/ONUHtAOI8O3y/GznXiuj3+83JScqO+NeQFX72ppqvtmOSznF4YM5t4HR2Ivc9VVUjrp1zCgGgxPlvorK0S9GBEZXDuV2pMLuaEqdNWt3XRHgMSqhz4WbL1KZ0n2rOafdbr+Eq7Sq2rdyKLdjT6Y0MdLZcmAp4W4vJjaePVueGL3BufxCVq9ZTIugx3bCKvLaYIdWKXyYlR+TLclVZWBk8rio5yxWS+JVTSCMkWWV6PPW+ppXe/k1+z/+APcAqXPta2GvAAAAAElFTkSuQmCC" />
+  <path fill="none" stroke="#f4bb70" stroke-width="1.25" stroke-linecap="round" d="M8,2 L15,14 L1,14 L8,2" transform="translate(365 132)" />
+  <polyline fill="none" stroke="#f4bb70" stroke-width="1.25" stroke-linecap="round" points="8,6 8,9 " transform="translate(365 132)" />
+  <circle fill="#f4bb70" cx="8" cy="11.5" r="0.625" transform="translate(365 132)" />
+  <text fill="#eef2f6" x="387" y="145.5313">Degraded</text>
+  <text fill="#adb1b6" x="460" y="145.5313">· 06:13</text>
+  <path fill="#21363b" d="M4,0.5 L91,0.5 C92.933,0.5 94.5,2.067 94.5,4 L94.5,24 C94.5,25.933 92.933,27.5 91,27.5 L4,27.5 C2.067,27.5 0.5,25.933 0.5,24 L0.5,4 C0.5,2.067 2.067,0.5 4,0.5 " transform="translate(718 126)" />
+  <rect fill="#414951" x="722" y="153" width="87" height="1" />
+  <path fill="none" stroke="#414951" d="M4,27.5 C3.0335,27.5 2.1585,27.1082 1.52513,26.4749 " transform="translate(718 126)" />
+  <path fill="none" stroke="#414951" d="M91,27.5 C91.9665,27.5 92.8415,27.1082 93.4749,26.4749 " transform="translate(718 126)" />
+  <rect fill="#414951" x="812" y="130" width="1" height="20" />
+  <path fill="none" stroke="#414951" d="M93.4749,1.52513 C94.1082,2.1585 94.5,3.0335 94.5,4 " transform="translate(718 126)" />
+  <path fill="none" stroke="#414951" d="M93.4749,26.4749 C94.1082,25.8415 94.5,24.9665 94.5,24 " transform="translate(718 126)" />
+  <rect fill="#414951" x="718" y="130" width="1" height="20" />
+  <path fill="none" stroke="#414951" d="M1.52513,1.52513 C0.891751,2.1585 0.5,3.0335 0.5,4 " transform="translate(718 126)" />
+  <path fill="none" stroke="#414951" d="M0.5,24 C0.5,24.9665 0.891751,25.8415 1.52513,26.4749 " transform="translate(718 126)" />
+  <rect fill="#414951" x="722" y="126" width="87" height="1" />
+  <path fill="none" stroke="#414951" d="M1.52513,1.52513 C2.1585,0.891751 3.0335,0.5 4,0.5 " transform="translate(718 126)" />
+  <path fill="none" stroke="#414951" d="M93.4749,1.52513 C92.8415,0.891751 91.9665,0.5 91,0.5 " transform="translate(718 126)" />
+  <text fill="#65d2d4" font-weight="600" x="728.0156" y="145.6875">Reconnect</text>
+  <path fill="#151a20" d="M4,0.5 L94,0.5 C95.933,0.5 97.5,2.067 97.5,4 L97.5,24 C97.5,25.933 95.933,27.5 94,27.5 L4,27.5 C2.067,27.5 0.5,25.933 0.5,24 L0.5,4 C0.5,2.067 2.067,0.5 4,0.5 " transform="translate(819 126)" />
+  <rect fill="#414951" x="823" y="153" width="90" height="1" />
+  <path fill="none" stroke="#414951" d="M4,27.5 C3.0335,27.5 2.1585,27.1082 1.52513,26.4749 " transform="translate(819 126)" />
+  <path fill="none" stroke="#414951" d="M94,27.5 C94.9665,27.5 95.8415,27.1082 96.4749,26.4749 " transform="translate(819 126)" />
+  <rect fill="#414951" x="916" y="130" width="1" height="20" />
+  <path fill="none" stroke="#414951" d="M96.4749,1.52513 C97.1082,2.1585 97.5,3.0335 97.5,4 " transform="translate(819 126)" />
+  <path fill="none" stroke="#414951" d="M96.4749,26.4749 C97.1082,25.8415 97.5,24.9665 97.5,24 " transform="translate(819 126)" />
+  <rect fill="#414951" x="819" y="130" width="1" height="20" />
+  <path fill="none" stroke="#414951" d="M1.52513,1.52513 C0.891751,2.1585 0.5,3.0335 0.5,4 " transform="translate(819 126)" />
+  <path fill="none" stroke="#414951" d="M0.5,24 C0.5,24.9665 0.891751,25.8415 1.52513,26.4749 " transform="translate(819 126)" />
+  <rect fill="#414951" x="823" y="126" width="90" height="1" />
+  <path fill="none" stroke="#414951" d="M1.52513,1.52513 C2.1585,0.891751 3.0335,0.5 4,0.5 " transform="translate(819 126)" />
+  <path fill="none" stroke="#414951" d="M96.4749,1.52513 C95.8415,0.891751 94.9665,0.5 94,0.5 " transform="translate(819 126)" />
+  <text fill="#eef2f6" x="830.25" y="145.5313">Disconnect</text>
+  <text fill="#eef2f6" font-weight="600" x="184" y="184.6875">lab</text>
+  <text fill="#adb1b6" x="213" y="184.5313">· vm</text>
+  <image fill="none" stroke="#eef2f6" x="330" y="171" width="16" height="16" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAD9klEQVRYhe2XzU+UVxTGf+fOABJkY6IQB9xANBH/AlmoKQLRhA3hQzeaIrJRsUbcmWHojlKCH5vy0egGdSZsSCCANOgC/gIw0chGGFprVyJBysw9XcwdOzAzMLTTdNGe1X3vfd7zPO/9Os8L//WQvYBVVYaeTVWox1SpainKYZdlRUSWJGqnW5qqF0REsyqgNziXXyCfrovSAhzdBf5GhaE13f/gVuPJ9b8toD802awq3QKlCd3rirwT9BcARYoFPQLkxwEKSyJ652pDzdO/JMA/M+Mt+W3ze1VuuK6IKI+sIbRREHl549y5jUT8/fHxvLw17yljaVDhMuB1Q/fCB3NuB86ciWQswD8z4/V92BwB6lzXmMHevNJY+3anr4nHYHCi3GL6gPOuazR8MKc+lQiTKoHvw2ZPAnlXeGG2LlNygCuNtW/DC7N1QJfrqjv86+/fpcImzUB/aLIZlSdx8quN1f50RAPD00U2L2La6mt/TosJTXWpcjfGphe274ktM9AbnMtXlW73OBZemA3sRK5euyhRs/jjk8nSdLjl+dlOYAxAVbp7g3P5ieNbBBTIp+tut0fUetoDgYBNlzjTCAQC1mBvAhGB0kJWr6UUoKrizjmiPGpr/mpxp8StF6veS8SUqceWfX2hZmknrNs/jwEspkVVvyx9/Kgw9GyqAiNHAawhlMnXtV6sep8JDgCVEKItgh4bGJk8DixA4gx4TJVrrm8URF5mknNgeLpoYHi6KBPs58LNF8A6gKjnbLw/cQlKARR5t/2SSUeuXruoXruYiQiXM7ZUVkuSBMQLS/x63S2iubYUKAAKXHvXEHBXN75kAf9S/ClAWIFYYfmnyBSKY1SEkwSIyFJsUI/cHx/Pyza5yxlbKiPLyQKidto18/PWvKeyLWDfas5pXLlWiT5PEtDSVL0AvAEwloZsC0C0AUCR1631Na+SBIiIqjAUU8jlH57+VJYt7sHgRDlwKUZohxIt25ZTsKb7H2jsrHrFRO/5/f70pyRiN1O2t4Xf7zfOG3gVllYpfJg4voXgVuPJdRG94x7P+yoq05biA+bjPKI9iPYcMB/n0+FKTlR24oyJQTu2+8SUjqg/ONUHtAOI8O3y/GznXiuj3+83JScqO+NeQFX72ppqvtmOSznF4YM5t4HR2Ivc9VVUjrp1zCgGgxPlvorK0S9GBEZXDuV2pMLuaEqdNWt3XRHgMSqhz4WbL1KZ0n2rOafdbr+Eq7Sq2rdyKLdjT6Y0MdLZcmAp4W4vJjaePVueGL3BufxCVq9ZTIugx3bCKvLaYIdWKXyYlR+TLclVZWBk8rio5yxWS+JVTSCMkWWV6PPW+ppXe/k1+z/+APcAqXPta2GvAAAAAElFTkSuQmCC" />
+  <circle fill="none" stroke="#69d8a7" stroke-width="1.25" stroke-linecap="round" cx="8" cy="8" r="6" transform="translate(365 171)" />
+  <polyline fill="none" stroke="#69d8a7" stroke-width="1.25" stroke-linecap="round" points="5,8 7,10 11,6 " transform="translate(365 171)" />
+  <text fill="#eef2f6" x="387" y="184.5313">Up</text>
+  <path fill="#151a20" d="M4,0.5 L94,0.5 C95.933,0.5 97.5,2.067 97.5,4 L97.5,24 C97.5,25.933 95.933,27.5 94,27.5 L4,27.5 C2.067,27.5 0.5,25.933 0.5,24 L0.5,4 C0.5,2.067 2.067,0.5 4,0.5 " transform="translate(819 165)" />
+  <rect fill="#414951" x="823" y="192" width="90" height="1" />
+  <path fill="none" stroke="#414951" d="M4,27.5 C3.0335,27.5 2.1585,27.1082 1.52513,26.4749 " transform="translate(819 165)" />
+  <path fill="none" stroke="#414951" d="M94,27.5 C94.9665,27.5 95.8415,27.1082 96.4749,26.4749 " transform="translate(819 165)" />
+  <rect fill="#414951" x="916" y="169" width="1" height="20" />
+  <path fill="none" stroke="#414951" d="M96.4749,1.52513 C97.1082,2.1585 97.5,3.0335 97.5,4 " transform="translate(819 165)" />
+  <path fill="none" stroke="#414951" d="M96.4749,26.4749 C97.1082,25.8415 97.5,24.9665 97.5,24 " transform="translate(819 165)" />
+  <rect fill="#414951" x="819" y="169" width="1" height="20" />
+  <path fill="none" stroke="#414951" d="M1.52513,1.52513 C0.891751,2.1585 0.5,3.0335 0.5,4 " transform="translate(819 165)" />
+  <path fill="none" stroke="#414951" d="M0.5,24 C0.5,24.9665 0.891751,25.8415 1.52513,26.4749 " transform="translate(819 165)" />
+  <rect fill="#414951" x="823" y="165" width="90" height="1" />
+  <path fill="none" stroke="#414951" d="M1.52513,1.52513 C2.1585,0.891751 3.0335,0.5 4,0.5 " transform="translate(819 165)" />
+  <path fill="none" stroke="#414951" d="M96.4749,1.52513 C95.8415,0.891751 94.9665,0.5 94,0.5 " transform="translate(819 165)" />
+  <text fill="#eef2f6" x="830.25" y="184.5313">Disconnect</text>
+  <path fill="#65d2d4" d="M1,7.25 C1,6.55964 1.55964,6 2.25,6 C2.94036,6 3.5,6.55964 3.5,7.25 L3.5,30.75 C3.5,31.4404 2.94036,32 2.25,32 C1.55964,32 1,31.4404 1,30.75 L1,7.25" transform="translate(172 199)" />
+  <text fill="#eef2f6" font-weight="600" x="184" y="223.6875">campus</text>
+  <text fill="#adb1b6" x="247" y="223.5313">· office</text>
+  <image fill="none" stroke="#eef2f6" x="330" y="210" width="16" height="16" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAD9klEQVRYhe2XzU+UVxTGf+fOABJkY6IQB9xANBH/AlmoKQLRhA3hQzeaIrJRsUbcmWHojlKCH5vy0egGdSZsSCCANOgC/gIw0chGGFprVyJBysw9XcwdOzAzMLTTdNGe1X3vfd7zPO/9Os8L//WQvYBVVYaeTVWox1SpainKYZdlRUSWJGqnW5qqF0REsyqgNziXXyCfrovSAhzdBf5GhaE13f/gVuPJ9b8toD802awq3QKlCd3rirwT9BcARYoFPQLkxwEKSyJ652pDzdO/JMA/M+Mt+W3ze1VuuK6IKI+sIbRREHl549y5jUT8/fHxvLw17yljaVDhMuB1Q/fCB3NuB86ciWQswD8z4/V92BwB6lzXmMHevNJY+3anr4nHYHCi3GL6gPOuazR8MKc+lQiTKoHvw2ZPAnlXeGG2LlNygCuNtW/DC7N1QJfrqjv86+/fpcImzUB/aLIZlSdx8quN1f50RAPD00U2L2La6mt/TosJTXWpcjfGphe274ktM9AbnMtXlW73OBZemA3sRK5euyhRs/jjk8nSdLjl+dlOYAxAVbp7g3P5ieNbBBTIp+tut0fUetoDgYBNlzjTCAQC1mBvAhGB0kJWr6UUoKrizjmiPGpr/mpxp8StF6veS8SUqceWfX2hZmknrNs/jwEspkVVvyx9/Kgw9GyqAiNHAawhlMnXtV6sep8JDgCVEKItgh4bGJk8DixA4gx4TJVrrm8URF5mknNgeLpoYHi6KBPs58LNF8A6gKjnbLw/cQlKARR5t/2SSUeuXruoXruYiQiXM7ZUVkuSBMQLS/x63S2iubYUKAAKXHvXEHBXN75kAf9S/ClAWIFYYfmnyBSKY1SEkwSIyFJsUI/cHx/Pyza5yxlbKiPLyQKidto18/PWvKeyLWDfas5pXLlWiT5PEtDSVL0AvAEwloZsC0C0AUCR1631Na+SBIiIqjAUU8jlH57+VJYt7sHgRDlwKUZohxIt25ZTsKb7H2jsrHrFRO/5/f70pyRiN1O2t4Xf7zfOG3gVllYpfJg4voXgVuPJdRG94x7P+yoq05biA+bjPKI9iPYcMB/n0+FKTlR24oyJQTu2+8SUjqg/ONUHtAOI8O3y/GznXiuj3+83JScqO+NeQFX72ppqvtmOSznF4YM5t4HR2Ivc9VVUjrp1zCgGgxPlvorK0S9GBEZXDuV2pMLuaEqdNWt3XRHgMSqhz4WbL1KZ0n2rOafdbr+Eq7Sq2rdyKLdjT6Y0MdLZcmAp4W4vJjaePVueGL3BufxCVq9ZTIugx3bCKvLaYIdWKXyYlR+TLclVZWBk8rio5yxWS+JVTSCMkWWV6PPW+ppXe/k1+z/+APcAqXPta2GvAAAAAElFTkSuQmCC" />
+  <circle fill="none" stroke="#69d8a7" stroke-width="1.25" stroke-linecap="round" cx="8" cy="8" r="6" transform="translate(365 210)" />
+  <polyline fill="none" stroke="#69d8a7" stroke-width="1.25" stroke-linecap="round" points="5,8 7,10 11,6 " transform="translate(365 210)" />
+  <text fill="#eef2f6" x="387" y="223.5313">Up</text>
+  <text fill="#adb1b6" x="413" y="223.5313">· 06:13</text>
+  <path fill="#151a20" d="M4,0.5 L89,0.5 C90.933,0.5 92.5,2.067 92.5,4 L92.5,24 C92.5,25.933 90.933,27.5 89,27.5 L4,27.5 C2.067,27.5 0.5,25.933 0.5,24 L0.5,4 C0.5,2.067 2.067,0.5 4,0.5 " transform="translate(720 204)" />
+  <rect fill="#414951" x="724" y="231" width="85" height="1" />
+  <path fill="none" stroke="#414951" d="M4,27.5 C3.0335,27.5 2.1585,27.1082 1.52513,26.4749 " transform="translate(720 204)" />
+  <path fill="none" stroke="#414951" d="M89,27.5 C89.9665,27.5 90.8415,27.1082 91.4749,26.4749 " transform="translate(720 204)" />
+  <rect fill="#414951" x="812" y="208" width="1" height="20" />
+  <path fill="none" stroke="#414951" d="M91.4749,1.52513 C92.1082,2.1585 92.5,3.0335 92.5,4 " transform="translate(720 204)" />
+  <path fill="none" stroke="#414951" d="M91.4749,26.4749 C92.1082,25.8415 92.5,24.9665 92.5,24 " transform="translate(720 204)" />
+  <rect fill="#414951" x="720" y="208" width="1" height="20" />
+  <path fill="none" stroke="#414951" d="M1.52513,1.52513 C0.891751,2.1585 0.5,3.0335 0.5,4 " transform="translate(720 204)" />
+  <path fill="none" stroke="#414951" d="M0.5,24 C0.5,24.9665 0.891751,25.8415 1.52513,26.4749 " transform="translate(720 204)" />
+  <rect fill="#414951" x="724" y="204" width="85" height="1" />
+  <path fill="none" stroke="#414951" d="M1.52513,1.52513 C2.1585,0.891751 3.0335,0.5 4,0.5 " transform="translate(720 204)" />
+  <path fill="none" stroke="#414951" d="M91.4749,1.52513 C90.8415,0.891751 89.9665,0.5 89,0.5 " transform="translate(720 204)" />
+  <text fill="#eef2f6" x="730.2813" y="223.5313">Reconnect</text>
+  <path fill="#151a20" d="M4,0.5 L94,0.5 C95.933,0.5 97.5,2.067 97.5,4 L97.5,24 C97.5,25.933 95.933,27.5 94,27.5 L4,27.5 C2.067,27.5 0.5,25.933 0.5,24 L0.5,4 C0.5,2.067 2.067,0.5 4,0.5 " transform="translate(819 204)" />
+  <rect fill="#414951" x="823" y="231" width="90" height="1" />
+  <path fill="none" stroke="#414951" d="M4,27.5 C3.0335,27.5 2.1585,27.1082 1.52513,26.4749 " transform="translate(819 204)" />
+  <path fill="none" stroke="#414951" d="M94,27.5 C94.9665,27.5 95.8415,27.1082 96.4749,26.4749 " transform="translate(819 204)" />
+  <rect fill="#414951" x="916" y="208" width="1" height="20" />
+  <path fill="none" stroke="#414951" d="M96.4749,1.52513 C97.1082,2.1585 97.5,3.0335 97.5,4 " transform="translate(819 204)" />
+  <path fill="none" stroke="#414951" d="M96.4749,26.4749 C97.1082,25.8415 97.5,24.9665 97.5,24 " transform="translate(819 204)" />
+  <rect fill="#414951" x="819" y="208" width="1" height="20" />
+  <path fill="none" stroke="#414951" d="M1.52513,1.52513 C0.891751,2.1585 0.5,3.0335 0.5,4 " transform="translate(819 204)" />
+  <path fill="none" stroke="#414951" d="M0.5,24 C0.5,24.9665 0.891751,25.8415 1.52513,26.4749 " transform="translate(819 204)" />
+  <rect fill="#414951" x="823" y="204" width="90" height="1" />
+  <path fill="none" stroke="#414951" d="M1.52513,1.52513 C2.1585,0.891751 3.0335,0.5 4,0.5 " transform="translate(819 204)" />
+  <path fill="none" stroke="#414951" d="M96.4749,1.52513 C95.8415,0.891751 94.9665,0.5 94,0.5 " transform="translate(819 204)" />
+  <text fill="#eef2f6" x="830.25" y="223.5313">Disconnect</text>
+  <rect fill="#212832" x="0" y="522" width="940" height="38" />
+  <rect fill="#414951" x="0" y="522" width="940" height="1" />
+  <text fill="#65d2d4" x="21" y="546.5313">config.toml</text>
+  <polyline fill="none" stroke="#65d2d4" stroke-width="0.75" stroke-linecap="butt" points="9,20.0313 83,20.0313 " transform="translate(12 529)" />
+  <text fill="#adb1b6" x="664" y="546.5313">TunnelHolder 0.4.0</text>
+  <text fill="#adb1b6" x="797" y="546.5313">Refreshed 13:42:09</text>
+ </g>
+</svg>

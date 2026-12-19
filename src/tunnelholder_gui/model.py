@@ -14,7 +14,9 @@ KeyKey = tuple[Literal["key"], str]
 RowKey = HolderKey | TunnelKey | RouteKey | KeyKey
 HolderState = Literal["running", "stopped", "missing", "unreachable", "mismatch"]
 TunnelState = Literal["up", "degraded", "down", "unknown"]
-OverallState = Literal["holder-unreachable", "not-all-up", "all-up", "no-tunnels"]
+OverallState = Literal[
+    "mismatch", "degraded", "holder-unreachable", "not-all-up", "all-up", "no-tunnels"
+]
 
 
 @dataclass(frozen=True)
@@ -194,9 +196,11 @@ class Overall:
 def overall(snapshot: Snapshot | None, busy: bool) -> Overall:
     if snapshot is None:
         return Overall("no-tunnels", busy)
-    if any(
-        row.state in ("unreachable", "mismatch") for row in snapshot.holders.values()
-    ):
+    if any(row.state == "mismatch" for row in snapshot.holders.values()):
+        return Overall("mismatch", busy)
+    if any(row.state == "degraded" for row in snapshot.tunnels.values()):
+        return Overall("degraded", busy)
+    if any(row.state == "unreachable" for row in snapshot.holders.values()):
         return Overall("holder-unreachable", busy)
     if any(row.state != "up" for row in snapshot.tunnels.values()):
         return Overall("not-all-up", busy)

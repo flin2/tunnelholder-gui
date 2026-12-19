@@ -9,11 +9,15 @@ from PySide6.QtSvg import QSvgRenderer
 _SIZES = (16, 20, 22, 24, 32, 40, 44, 48, 64, 96, 128, 256, 512)
 
 
-def make_app_icon() -> QIcon:
-    """Build the application icon for windows and the macOS Dock."""
-    mark = QSvgRenderer(
+def make_ligature() -> QSvgRenderer:
+    return QSvgRenderer(
         QByteArray(files(__package__).joinpath("ligature.svg").read_bytes())
     )
+
+
+def make_app_icon() -> QIcon:
+    """Build the application icon for windows and the macOS Dock."""
+    mark = make_ligature()
     icon = QIcon()
     for size in _SIZES:
         pixmap = QPixmap(size, size)

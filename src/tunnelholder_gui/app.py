@@ -14,11 +14,30 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument(
         "--version", action="version", version=f"tunnelholder-gui {__version__}"
     )
-    parser.add_argument("--check", action="store_true", help="Check the desktop setup")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument(
+        "--install-app",
+        action="store_true",
+        help="Install TunnelHolder.app for Spotlight on macOS",
+    )
+    mode.add_argument("--check", action="store_true", help="Check the desktop setup")
     try:
         args = parser.parse_args(argv)
     except SystemExit as result:
         return result.code
+
+    if args.install_app:
+        if sys.platform != "darwin":
+            print("--install-app requires macOS", file=sys.stderr)
+            return 2
+        from .ui.mac_dock import install_app
+
+        try:
+            print(install_app())
+        except OSError as exc:
+            print(f"Cannot install TunnelHolder.app: {exc}", file=sys.stderr)
+            return 1
+        return 0
 
     if args.check:
         try:

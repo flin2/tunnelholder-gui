@@ -183,7 +183,7 @@ def _status_with_openvpn():
         (
             "status-campus-degraded",
             0,
-            "not-all-up",
+            "degraded",
             [
                 "vm — Running",
                 "Stop vm",
@@ -314,9 +314,11 @@ def test_status_recordings_render_expected_menu(
 
 @pytest.mark.parametrize("mask", [False, True])
 def test_state_shapes_and_busy_badges_at_each_size(qapp, mask):
-    states = ["holder-unreachable", "not-all-up", "all-up", "no-tunnels"]
+    normal = ["holder-unreachable", "not-all-up", "all-up", "no-tunnels"]
+    states = normal + ["degraded", "mismatch"]
     for size in (16, 22, 44, 64):
         silhouettes = set()
+        logo = make_icon(Overall("all-up", False), mask=mask).pixmap(size).toImage()
         for state in states:
             status = Overall(state, False)
             icon = make_icon(status, mask=mask)
@@ -326,16 +328,13 @@ def test_state_shapes_and_busy_badges_at_each_size(qapp, mask):
             busy = make_icon(Overall(state, True), mask=mask).pixmap(size).toImage()
             assert idle.pixelColor(0, 0).alpha() == 0
             assert busy != idle
+            assert (idle == logo) == (state in normal)
             if mask:
                 assert all(
                     busy.pixelColor(x, y).red() == 0
                     for x in range(size)
                     for y in range(size)
                     if busy.pixelColor(x, y).alpha() > 0
-                )
-                assert (
-                    idle.pixelColor(int(size * 11 / 24), int(size * 11 / 24)).alpha()
-                    < 128
                 )
             silhouettes.add(
                 bytes(
@@ -344,7 +343,7 @@ def test_state_shapes_and_busy_badges_at_each_size(qapp, mask):
                     for y in range(size)
                 )
             )
-        assert len(silhouettes) == len(states)
+        assert len(silhouettes) == 3  # Th, degraded, version mismatch
 
 
 @pytest.mark.parametrize("hidden", [False, True])
@@ -1058,6 +1057,55 @@ def test_show_in_dock_toggles_the_mac_policy(launch, qtbot, monkeypatch):
         native.setActivationPolicy_.assert_called_with(0 if shown else 1)
         assert settings.read_settings().show_in_dock is shown
     dock.window().close()
+
+
+def test_mac_dock_follows_close_and_reopen(launch, qtbot, monkeypatch):
+    from tunnelholder_gui.ui import settings
+
+    monkeypatch.setattr(QApplication, "platformName", lambda: "cocoa")
+    appkit = Mock(
+        NSApplicationActivationPolicyAccessory=1, NSApplicationActivationPolicyRegular=0
+    )
+    monkeypatch.setitem(sys.modules, "AppKit", appkit)
+    native = appkit.NSApplication.sharedApplication.return_value
+    native.isActive.return_value = True
+    native.isHidden.return_value = False
+    native.activationPolicy.side_effect = lambda: (
+        native.setActivationPolicy_.call_args.args[0]
+    )
+    window, _, _ = launch(recorded_call("status-campus-up", repeat=True))
+    with qtbot.waitSignal(window.poller.polled, timeout=_TIMEOUT):
+        pass
+    window.apply_settings(replace(window.settings, show_in_dock=True))
+    window.showMinimized()
+    native.setActivationPolicy_.assert_called_with(0)
+    window.showNormal()
+    for reopen in (
+        lambda: _command(window.tray, "Open TunnelHolder").trigger(),
+        window._mac_reopen,
+    ):
+        window.close()
+        assert window.isHidden() and window.tray.visible
+        assert settings.read_settings().show_in_dock
+        native.hide_.assert_called_with(None)
+        native.setActivationPolicy_.assert_called_with(0)
+        qtbot.waitUntil(lambda: native.setActivationPolicy_.call_args.args == (1,))
+        native.isHidden.return_value = True
+        reopen()
+        native.unhideWithoutActivation.assert_called_with()
+        native.isHidden.return_value = False
+        assert window.isVisible()
+        native.setActivationPolicy_.assert_called_with(0)
+
+    window.close()
+    window._mac_reopen()
+    assert not window._dock_close.isActive()
+    native.setActivationPolicy_.assert_called_with(0)
+    native.isActive.return_value = False
+    native.hide_.reset_mock()
+    window.close()
+    native.hide_.assert_not_called()
+    native.setActivationPolicy_.assert_called_with(1)
 
 
 def test_mac_helper_rechecks_duplicate_tunnels_and_keeps_confirmation(launch, qtbot):

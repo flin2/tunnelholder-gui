@@ -25,6 +25,7 @@ classifiers = [
     "Topic :: System :: Networking",
 ]
 dependencies = [
+    "packaging>=23",
     "pyobjc-framework-Cocoa; sys_platform == 'darwin'",
     "PySide6-Essentials>=6.8.0.2",
     "tunnelholder[macos]>=0.4.0,<0.5",
@@ -41,6 +42,9 @@ th-gui = "tunnelholder_gui:main"
 
 [dependency-groups]
 dev = ["pytest", "pytest-timeout", "pytest-xdist", "pytest-qt", "ruff"]
+
+[tool.uv]
+cache-keys = [{ file = "pyproject.toml" }, { file = "src/tunnelholder_gui/__init__.py" }, { file = "README.md" }]
 
 [tool.hatch.version]
 path = "src/tunnelholder_gui/__init__.py"

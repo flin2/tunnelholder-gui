@@ -278,6 +278,7 @@ macos = [
 name = "tunnelholder-gui"
 source = { editable = "." }
 dependencies = [
+    { name = "packaging" },
     { name = "pyobjc-framework-cocoa", marker = "sys_platform == 'darwin'" },
     { name = "pyside6-essentials", version = "6.8.0.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.14'" },
     { name = "pyside6-essentials", version = "6.12.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.14'" },
@@ -295,6 +296,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
+    { name = "packaging", specifier = ">=23" },
     { name = "pyobjc-framework-cocoa", marker = "sys_platform == 'darwin'" },
     { name = "pyside6-essentials", specifier = ">=6.8.0.2" },
     { name = "tunnelholder", extras = ["macos"], specifier = ">=0.4.0,<0.5" },

@@ -1,3 +1,11 @@
+## 0.1.2 — 2026-12-19
+
+- On macOS, run `th-gui --install-app` to launch TunnelHolder from Spotlight or Finder. Closing the window hides the Dock icon while the menu bar stays available. Minimizing keeps the icon visible.
+- Check PyPI for GUI and bundled CLI updates from **Menu** > **Check for Updates...**. Standard uv and pipx installations can update and restart from the dialog. To upgrade from 0.1.1, quit the GUI and use your original tool manager.
+- Update older SSH and Lima holders after reviewing the installed and target versions. TunnelHolder checks the result and waits for fresh status before enabling conflicting actions.
+- Keep the **Th** icon for idle tunnels and unreachable holders. Distinct icons flag degraded tunnels, version mismatches and failed status checks.
+- Enlarge the window and macOS menus, clear selection when switching sidebar tabs and add scalable screenshots to the guides.
+
 ## 0.1.1 — 2026-12-19
 
 - Install the Qt libraries needed to run the test suite on GitHub's Ubuntu runners. The desktop app is unchanged from 0.1.0.

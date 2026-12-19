@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from os import PathLike
 from threading import Event, Thread
 
+from packaging.version import Version
 from PySide6.QtCore import QObject, Qt, Signal, Slot
 
 from . import commands, handoff
@@ -26,6 +27,7 @@ class Button:
     label: str
     terminal_only: bool = False
     emphasized: bool = False
+    in_details: bool = False
 
 
 @dataclass(frozen=True)
@@ -45,13 +47,28 @@ def buttons(snapshot: Snapshot) -> dict[RowKey, RowControls]:
     return {row.key: _controls(row, snapshot) for row in rows}
 
 
+def _older_holder(row: Holder, version: str) -> bool:
+    if row.kind not in ("ssh", "lima") or not row.version:
+        return False
+    try:
+        return Version(row.version) < Version(version)
+    except ValueError:
+        return False
+
+
 def _controls(row: _Row, snapshot: Snapshot) -> RowControls:
     if isinstance(row, Tunnel):
         return _tunnel_controls(row, snapshot.holders.get(row.holder))
     if isinstance(row, Holder):
+        older = _older_holder(row, snapshot.version)
         if row.state == "running":
-            return RowControls((Button("stop", "Stop"),) if row.kind == "lima" else ())
+            controls = (Button("stop", "Stop"),) if row.kind == "lima" else ()
+            if older:
+                controls += (Button("update", "Update", in_details=True),)
+            return RowControls(controls)
         why = Button("why", "Why?")
+        if row.state == "mismatch" and older:
+            return RowControls((why, Button("update", "Update", emphasized=True)))
         if row.kind == "lima" and row.state == "stopped":
             return RowControls((Button("start", "Start"), why))
         return RowControls((why,), _UNAVAILABLE)
@@ -115,6 +132,8 @@ def _invocation(row: _Row, button: Button) -> Invocation | None:
     if isinstance(row, Holder):
         if button.id == "why":
             return commands.check((row.name,), no_login=True)
+        if button.id == "update":
+            return commands.holder_update(row.name)
         if button.id == "start":
             return commands.holder_start(row.name)
         return commands.holder_stop(row.name)
@@ -161,6 +180,7 @@ class Actions(QObject):
         self._config_path = config_path_provider
         self._terminal = terminal_provider
         self._snapshot: Snapshot | None = None
+        self._updating: set[str] = set()
         self._runs: dict[RowKey, Run] = {}
         self._refreshing: set[RowKey] = set()
         self._launches: dict[RowKey, Event] = {}
@@ -192,6 +212,14 @@ class Actions(QObject):
             key[0] == "tunnel" and ("holder", key[2]) in self._refreshing
         )
 
+    def update_conflict(self, key: RowKey, operation: str) -> bool:
+        if key[0] == "tunnel":
+            return key[2] in self._updating
+        return operation == "update" and any(
+            k[0] == "tunnel" and k[2] == key[1]
+            for k in (*self._runs, *self._launches, *self._refreshing)
+        )
+
     def cancellable(self, key: RowKey) -> bool:
         """A CLI run has a process group that Cancel can signal."""
         return key in self._runs
@@ -217,6 +245,8 @@ class Actions(QObject):
             self._poller.suppress(affected)
         run = self._runner.start(invocation)
         self._runs[key] = run
+        if button_id == "update":
+            self._updating.add(key[1])
         run.finished.connect(
             lambda result: self._run_finished(
                 key, button_id, generation, affected, result
@@ -310,6 +340,8 @@ class Actions(QObject):
         snapshot = self._snapshot
         if snapshot is None or not self._ready(generation) or self.busy(key):
             return None
+        if self.update_conflict(key, button_id):
+            return None
         if self.refresh_pending(key) and button_id not in ("why", "ssh", "copy-alias"):
             return None
         if (row := _row(snapshot, key)) is not None:
@@ -361,13 +393,17 @@ class Actions(QObject):
         result: Result,
     ) -> None:
         del self._runs[key]
+        if button_id == "update":
+            self._updating.discard(key[1])
         if not result.invocation.read_only and generation == self._poller.generation:
             self._poller.release(affected)
-            if result.ok:
+            # Provisioning can succeed before a later step of the update fails.
+            if result.ok or button_id == "update":
                 self._refreshing.update(affected)
         pending = None
         if (
             not result.ok
+            and button_id != "update"
             and not result.invocation.read_only
             and result.failure not in _CANNOT_HAND_OFF
             and self._selection(key, button_id, generation) is not None

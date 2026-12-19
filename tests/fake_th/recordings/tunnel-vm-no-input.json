@@ -1,0 +1,67 @@
+{
+  "calls": [
+    {
+      "argv": [
+        "tunnel",
+        "up",
+        "campus",
+        "--on",
+        "vm",
+        "--json",
+        "--no-input"
+      ],
+      "env": {
+        "DISPLAY": ":99"
+      },
+      "exit": 0,
+      "stderr": [
+        "Tunnel 'campus' is up."
+      ],
+      "stdout": "{\"tunnelholder\": \"0.4.0\", \"command\": \"tunnel up\", \"ok\": true, \"data\": {\"tunnel\": \"campus\", \"holder\": \"vm\"}, \"problems\": []}\n"
+    },
+    {
+      "argv": [
+        "tunnel",
+        "up",
+        "campus",
+        "--on",
+        "vm",
+        "--replace",
+        "--json",
+        "--no-input"
+      ],
+      "env": {
+        "DISPLAY": ":99"
+      },
+      "exit": 0,
+      "stderr": [
+        "Tunnel 'campus' is up."
+      ],
+      "stdout": "{\"tunnelholder\": \"0.4.0\", \"command\": \"tunnel up\", \"ok\": true, \"data\": {\"tunnel\": \"campus\", \"holder\": \"vm\"}, \"problems\": []}\n"
+    },
+    {
+      "argv": [
+        "tunnel",
+        "down",
+        "campus",
+        "--on",
+        "vm",
+        "--json",
+        "--no-input"
+      ],
+      "env": {
+        "DISPLAY": ":99"
+      },
+      "exit": 0,
+      "stderr": [
+        "Stopped 'campus'."
+      ],
+      "stdout": "{\"tunnelholder\": \"0.4.0\", \"command\": \"tunnel down\", \"ok\": true, \"data\": {\"tunnel\": \"campus\", \"holder\": \"vm\"}, \"problems\": []}\n"
+    }
+  ],
+  "configuration": "[holder.vm]\nkind = \"lima\"\n[tunnel.campus]\nkind = \"anyconnect\"\nserver = \"vpn.example.edu\"\ninterface = \"camp0\"\nextra_hosts = [\"192.0.2.8\"]\n",
+  "description": "Start, reconnect and stop AnyConnect on the Lima holder.",
+  "format": 1,
+  "scenario": "tunnel-vm-no-input",
+  "tunnelholder": "0.4.0"
+}

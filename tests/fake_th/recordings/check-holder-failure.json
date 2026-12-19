@@ -1,0 +1,19 @@
+{
+  "calls": [
+    {
+      "argv": [
+        "check",
+        "--json"
+      ],
+      "env": {},
+      "exit": 1,
+      "stderr": [],
+      "stdout": "{\"tunnelholder\": \"0.4.0\", \"command\": \"check\", \"ok\": false, \"data\": {\"checks\": [{\"group\": \"aliases\", \"subject\": \"vm\", \"result\": \"ok\", \"detail\": \"Host and jump match the rendered alias.\"}, {\"group\": \"holders\", \"subject\": \"vm\", \"result\": \"fail\", \"detail\": \"Lima holder 'vm' is stopped.\"}]}, \"problems\": [{\"code\": \"holder-stopped\", \"message\": \"Lima holder 'vm' is stopped.\", \"fix\": \"th holder start vm\"}]}\n"
+    }
+  ],
+  "configuration": "[holder.vm]\nkind = \"lima\"\n",
+  "description": "The check finds vm stopped.",
+  "format": 1,
+  "scenario": "check-holder-failure",
+  "tunnelholder": "0.4.0"
+}

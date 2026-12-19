@@ -1,0 +1,19 @@
+{
+  "calls": [
+    {
+      "argv": [
+        "doctor",
+        "--json"
+      ],
+      "env": {},
+      "exit": 1,
+      "stderr": [],
+      "stdout": "{\"tunnelholder\": \"0.4.0\", \"command\": \"doctor\", \"ok\": false, \"data\": {\"places\": [{\"where\": \"client\", \"system\": \"debian\", \"programs\": [{\"name\": \"ssh\", \"required\": true, \"found\": true, \"version\": \"9.2p1\", \"minimum\": \"8.4\", \"known_good\": null, \"install\": null}, {\"name\": \"limactl\", \"required\": true, \"found\": true, \"version\": \"2.1.2\", \"minimum\": \"2.1.2\", \"known_good\": null, \"install\": null}, {\"name\": \"openconnect-sso\", \"required\": true, \"found\": false, \"version\": null, \"minimum\": null, \"known_good\": \"0.8.1 with Python 3.11\", \"install\": \"uv tool install --python 3.11 --with 'setuptools<81' openconnect-sso==0.8.1\"}]}, {\"where\": \"vm\", \"system\": \"alpine\", \"programs\": [{\"name\": \"python3\", \"required\": true, \"found\": true, \"version\": \"3.11.15\", \"minimum\": \"3.11\", \"known_good\": null, \"install\": null}, {\"name\": \"openconnect\", \"required\": true, \"found\": false, \"version\": null, \"minimum\": null, \"known_good\": \"9.12\", \"install\": \"apk add openconnect\"}, {\"name\": \"vpn-slice\", \"required\": true, \"found\": true, \"version\": \"0.16.1\", \"minimum\": null, \"known_good\": \"0.16.1\", \"install\": \"apk add vpn-slice\"}, {\"name\": \"dig\", \"required\": true, \"found\": true, \"version\": \"9.18.1\", \"minimum\": null, \"known_good\": null, \"install\": \"apk add bind-tools\"}, {\"name\": \"ip\", \"required\": true, \"found\": true, \"version\": \"6.1.0\", \"minimum\": null, \"known_good\": null, \"install\": null}, {\"name\": \"sudo\", \"required\": true, \"found\": true, \"version\": null, \"minimum\": null, \"known_good\": null, \"install\": null}, {\"name\": \"nft\", \"required\": true, \"found\": true, \"version\": \"1.0.6\", \"minimum\": null, \"known_good\": \"Alpine 3.23 template\", \"install\": null}]}]}, \"problems\": [{\"code\": \"program-missing\", \"message\": \"client needs openconnect-sso.\", \"fix\": \"uv tool install --python 3.11 --with 'setuptools<81' openconnect-sso==0.8.1\"}, {\"code\": \"program-missing\", \"message\": \"vm needs openconnect.\", \"fix\": \"apk add openconnect\"}]}\n"
+    }
+  ],
+  "configuration": "[holder.vm]\nkind = \"lima\"\n[tunnel.campus]\nkind = \"anyconnect\"\nserver = \"vpn.example.edu\"\ninterface = \"camp0\"\n\n[destination.cluster]\nhost = \"127.0.0.1\"\nport = 22\ntunnel = \"campus\"\nroutes = [\"vm\"]\nmaster = true\n",
+  "description": "A program is missing on both the client and vm.",
+  "format": 1,
+  "scenario": "doctor-missing-programs",
+  "tunnelholder": "0.4.0"
+}

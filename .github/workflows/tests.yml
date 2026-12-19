@@ -1,0 +1,49 @@
+name: Tests
+
+# Tests marked `slow` (minutes each, or gigabytes of disk) run only in the full runs on main-p and manual runs.
+on:
+  push:
+    branches: [work-p, main-p]
+    paths-ignore: ["_plan/**", "_private/**", "CHANGELOG.md", "AGENTS.md", "CLAUDE.md"]
+  pull_request:
+    paths-ignore: ["_plan/**", "_private/**", "CHANGELOG.md", "AGENTS.md", "CLAUDE.md"]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    # A hung test must not hold a runner for the default six hours.
+    timeout-minutes: ${{ (github.ref == 'refs/heads/main-p' || github.event_name == 'workflow_dispatch') && 30 || 15 }}
+    # Set TESTS_RUNS_ON only on a private repository. It is a JSON list with one entry per runner, each a list of labels, such as [["self-hosted", "Linux"]].
+    # When unset, GitHub hosts Linux for every run and adds macOS on main-p and manual runs.
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: ${{ fromJSON(vars.TESTS_RUNS_ON || ((github.ref == 'refs/heads/main-p' || github.event_name == 'workflow_dispatch') && '["ubuntu-latest", "macos-latest"]' || '["ubuntu-latest"]')) }}
+    runs-on: ${{ matrix.runner }}
+    env:
+      QT_QPA_PLATFORM: offscreen
+      FULL_RUN: ${{ (github.ref == 'refs/heads/main-p' || github.event_name == 'workflow_dispatch') && 'true' || 'false' }}
+    steps:
+      # actions/checkout v6.0.3 or later initializes SHA-256 repositories correctly.
+      - uses: actions/checkout@v6
+      - uses: astral-sh/setup-uv@v7
+      - name: Install project and development tools
+        run: uv sync --locked
+      - name: Run tests
+        run: |
+          if [ "$FULL_RUN" = true ]; then
+            uv run pytest -q -n auto --timeout=300
+          else
+            uv run pytest -q -n auto --timeout=300 -m "not slow"
+          fi
+      - name: Check lint
+        run: uv run ruff check
+      - name: Check formatting
+        run: uv run ruff format --check

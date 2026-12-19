@@ -1,0 +1,24 @@
+{
+  "calls": [
+    {
+      "argv": [
+        "key",
+        "lock",
+        "alice",
+        "--json",
+        "--bogus"
+      ],
+      "env": {},
+      "exit": 2,
+      "stderr": [
+        "usage: th key lock [-h] [--json] [NAME]"
+      ],
+      "stdout": "{\"tunnelholder\": \"0.4.0\", \"command\": \"key lock\", \"ok\": false, \"data\": {}, \"problems\": [{\"code\": \"usage\", \"message\": \"unrecognized arguments: --bogus\", \"fix\": null}]}\n"
+    }
+  ],
+  "configuration": "",
+  "description": "Reject an unrecognized action option.",
+  "format": 1,
+  "scenario": "unknown-option",
+  "tunnelholder": "0.4.0"
+}

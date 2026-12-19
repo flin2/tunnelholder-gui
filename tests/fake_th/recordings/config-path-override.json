@@ -1,0 +1,22 @@
+{
+  "calls": [
+    {
+      "argv": [
+        "config",
+        "path",
+        "--json"
+      ],
+      "env": {
+        "TUNNELHOLDER_CONFIG": "{HOME}/config files/config.toml"
+      },
+      "exit": 0,
+      "stderr": [],
+      "stdout": "{\"tunnelholder\": \"0.4.0\", \"command\": \"config path\", \"ok\": true, \"data\": {\"path\": \"{HOME}/config files/config.toml\", \"exists\": true}, \"problems\": []}\n"
+    }
+  ],
+  "configuration": "[holder.vm]\nkind = \"lima\"\n",
+  "description": "The override names a path with a space.",
+  "format": 1,
+  "scenario": "config-path-override",
+  "tunnelholder": "0.4.0"
+}

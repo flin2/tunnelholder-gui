@@ -1,0 +1,19 @@
+{
+  "calls": [
+    {
+      "argv": [
+        "doctor",
+        "--json"
+      ],
+      "env": {},
+      "exit": 0,
+      "stderr": [],
+      "stdout": "{\"tunnelholder\": \"0.4.0\", \"command\": \"doctor\", \"ok\": true, \"data\": {\"places\": [{\"where\": \"client\", \"system\": \"debian\", \"programs\": [{\"name\": \"ssh\", \"required\": true, \"found\": true, \"version\": \"9.2p1\", \"minimum\": \"8.4\", \"known_good\": null, \"install\": null}, {\"name\": \"openconnect-sso\", \"required\": true, \"found\": true, \"version\": \"0.8.1\", \"minimum\": null, \"known_good\": \"0.8.1 with Python 3.11\", \"install\": \"uv tool install --python 3.11 --with 'setuptools<81' openconnect-sso==0.8.1\"}]}, {\"where\": \"office\", \"system\": \"debian\", \"programs\": [{\"name\": \"python3\", \"required\": true, \"found\": true, \"version\": \"3.11.15\", \"minimum\": \"3.11\", \"known_good\": null, \"install\": null}, {\"name\": \"openconnect\", \"required\": true, \"found\": true, \"version\": \"9.12\", \"minimum\": \"8.20\", \"known_good\": \"9.12\", \"install\": null}], \"namespace\": {\"available\": true, \"reason\": null, \"detail\": null}}]}, \"problems\": []}\n"
+    }
+  ],
+  "configuration": "[holder.office]\nkind = \"ssh\"\nssh = \"alice@office\"\nvpn_mode = \"namespace\"\n[tunnel.campus]\nkind = \"anyconnect\"\nserver = \"vpn.example.edu\"\ninterface = \"camp0\"\n\n[destination.cluster]\nhost = \"127.0.0.1\"\nport = 22\ntunnel = \"campus\"\nroutes = [\"office\"]\nmaster = true\n",
+  "description": "The namespace capability is reported on office.",
+  "format": 1,
+  "scenario": "doctor-namespace",
+  "tunnelholder": "0.4.0"
+}

@@ -1,0 +1,71 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "tunnelholder-gui"
+description = "Desktop controls for TunnelHolder VPN tunnels and SSH connections on macOS and Linux."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
+dynamic = ["version"]
+keywords = ["tunnelholder", "ssh", "vpn", "tailscale", "anyconnect", "globalprotect", "qt"]
+classifiers = [
+    "Environment :: MacOS X",
+    "Environment :: X11 Applications :: Qt",
+    "Operating System :: MacOS :: MacOS X",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Internet",
+    "Topic :: System :: Networking",
+]
+dependencies = [
+    "pyobjc-framework-Cocoa; sys_platform == 'darwin'",
+    "PySide6-Essentials>=6.8.0.2",
+    "tunnelholder[macos]>=0.4.0,<0.5",
+]
+
+[project.urls]
+Homepage = "https://github.com/flin2/tunnelholder-gui"
+Documentation = "https://github.com/flin2/tunnelholder-gui/blob/main/docs/install.md"
+Issues = "https://github.com/flin2/tunnelholder-gui/issues"
+Changelog = "https://github.com/flin2/tunnelholder-gui/blob/main/CHANGELOG.md"
+
+[project.scripts]
+th-gui = "tunnelholder_gui:main"
+
+[dependency-groups]
+dev = ["pytest", "pytest-timeout", "pytest-xdist", "pytest-qt", "ruff"]
+
+[tool.hatch.version]
+path = "src/tunnelholder_gui/__init__.py"
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/src",
+    "/tests",
+    "/docs",
+    "/README.md",
+    "/SECURITY.md",
+    "/CHANGELOG.md",
+    "/LICENSE",
+    "/pyproject.toml",
+]
+
+[tool.ruff]
+target-version = "py311"
+extend-exclude = ["tests/public_boundary.py", "*.md", "_plan"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-markers -ra"
+timeout = 300
+markers = ["slow: takes minutes or gigabytes and runs in full CI runs"]

@@ -1,0 +1,31 @@
+{
+  "calls": [
+    {
+      "argv": [
+        "check",
+        "--json"
+      ],
+      "env": {},
+      "exit": 0,
+      "stderr": [],
+      "stdout": "{\"tunnelholder\": \"0.4.0\", \"command\": \"check\", \"ok\": true, \"data\": {\"checks\": [{\"group\": \"aliases\", \"subject\": \"vm\", \"result\": \"ok\", \"detail\": \"Host and jump match the rendered alias.\"}, {\"group\": \"aliases\", \"subject\": \"cluster-vm\", \"result\": \"ok\", \"detail\": \"Host and jump match the rendered alias.\"}, {\"group\": \"holders\", \"subject\": \"vm\", \"result\": \"ok\", \"detail\": \"Reachable with interface 3.\"}, {\"group\": \"tunnels\", \"subject\": \"campus on vm\", \"result\": \"ok\", \"detail\": \"Running on camp0.\"}, {\"group\": \"routing\", \"subject\": \"cluster-vm\", \"result\": \"ok\", \"detail\": \"127.0.0.1 routes via camp0.\"}, {\"group\": \"routing\", \"subject\": \"default route for campus on vm\", \"result\": \"ok\", \"detail\": \"The default route stays off camp0.\"}, {\"group\": \"probes\", \"subject\": \"cluster-vm\", \"result\": \"ok\", \"detail\": \"127.0.0.1:48825 answers.\"}, {\"group\": \"connections\", \"subject\": \"cluster-vm\", \"result\": \"ok\", \"detail\": \"Shared connection is open.\"}, {\"group\": \"logins\", \"subject\": \"cluster-vm\", \"result\": \"ok\", \"detail\": \"Batch login succeeded.\"}]}, \"problems\": []}\n"
+    },
+    {
+      "argv": [
+        "check",
+        "vm",
+        "--no-login",
+        "--json"
+      ],
+      "env": {},
+      "exit": 0,
+      "stderr": [],
+      "stdout": "{\"tunnelholder\": \"0.4.0\", \"command\": \"check\", \"ok\": true, \"data\": {\"checks\": [{\"group\": \"aliases\", \"subject\": \"vm\", \"result\": \"ok\", \"detail\": \"Host and jump match the rendered alias.\"}, {\"group\": \"aliases\", \"subject\": \"cluster-vm\", \"result\": \"ok\", \"detail\": \"Host and jump match the rendered alias.\"}, {\"group\": \"holders\", \"subject\": \"vm\", \"result\": \"ok\", \"detail\": \"Reachable with interface 3.\"}, {\"group\": \"tunnels\", \"subject\": \"campus on vm\", \"result\": \"ok\", \"detail\": \"Running on camp0.\"}, {\"group\": \"routing\", \"subject\": \"cluster-vm\", \"result\": \"ok\", \"detail\": \"127.0.0.1 routes via camp0.\"}, {\"group\": \"routing\", \"subject\": \"default route for campus on vm\", \"result\": \"ok\", \"detail\": \"The default route stays off camp0.\"}, {\"group\": \"probes\", \"subject\": \"cluster-vm\", \"result\": \"ok\", \"detail\": \"127.0.0.1:48825 answers.\"}, {\"group\": \"connections\", \"subject\": \"cluster-vm\", \"result\": \"ok\", \"detail\": \"Shared connection is open.\"}, {\"group\": \"logins\", \"subject\": \"cluster-vm\", \"result\": \"skipped\", \"detail\": \"Disabled by --no-login.\"}]}, \"problems\": []}\n"
+    }
+  ],
+  "configuration": "[holder.vm]\nkind = \"lima\"\n[tunnel.campus]\nkind = \"anyconnect\"\nserver = \"vpn.example.edu\"\ninterface = \"camp0\"\n\n[destination.cluster]\nhost = \"127.0.0.1\"\nport = 48825\ntunnel = \"campus\"\nroutes = [\"vm\"]\nmaster = true\n",
+  "description": "All checks pass for campus on vm.",
+  "format": 1,
+  "scenario": "check-passing",
+  "tunnelholder": "0.4.0"
+}

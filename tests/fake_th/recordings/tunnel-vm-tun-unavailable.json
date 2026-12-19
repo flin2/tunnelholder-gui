@@ -1,0 +1,36 @@
+{
+  "calls": [
+    {
+      "argv": [
+        "status",
+        "--json"
+      ],
+      "env": {},
+      "exit": 0,
+      "stderr": [],
+      "stdout": "{\"tunnelholder\": \"0.4.0\", \"command\": \"status\", \"ok\": true, \"data\": {\"holders\": [{\"name\": \"vm\", \"kind\": \"lima\", \"state\": \"running\", \"version\": \"0.4.0\", \"interface\": 3}], \"tunnels\": [{\"name\": \"campus\", \"kind\": \"anyconnect\", \"holder\": \"vm\", \"state\": \"down\", \"expected\": false, \"interface\": null, \"since\": null, \"path\": null, \"region\": null}], \"routes\": [{\"alias\": \"vm\", \"destination\": null, \"via\": \"direct\", \"master\": false, \"connection\": \"closed\", \"pid\": null, \"age\": null}], \"keys\": []}, \"problems\": []}\n"
+    },
+    {
+      "argv": [
+        "tunnel",
+        "up",
+        "campus",
+        "--on",
+        "vm",
+        "--json",
+        "--no-input"
+      ],
+      "env": {
+        "DISPLAY": ":99"
+      },
+      "exit": 1,
+      "stderr": [],
+      "stdout": "{\"tunnelholder\": \"0.4.0\", \"command\": \"tunnel up\", \"ok\": false, \"data\": {}, \"problems\": [{\"code\": \"holder-tun\", \"message\": \"Lima holder 'vm' has no usable /dev/net/tun for VPNs.\", \"fix\": \"First configure a destination with the VPN's tunnel name and 'vm' in its routes. Run th holder provision vm on the client.\"}]}\n"
+    }
+  ],
+  "configuration": "[holder.vm]\nkind = \"lima\"\n[tunnel.campus]\nkind = \"anyconnect\"\nserver = \"vpn.example.edu\"\ninterface = \"camp0\"\nextra_hosts = [\"192.0.2.8\"]\n",
+  "description": "The Lima guest cannot open its TUN device before VPN sign-in.",
+  "format": 1,
+  "scenario": "tunnel-vm-tun-unavailable",
+  "tunnelholder": "0.4.0"
+}

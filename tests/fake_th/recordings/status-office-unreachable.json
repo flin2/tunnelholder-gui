@@ -1,0 +1,19 @@
+{
+  "calls": [
+    {
+      "argv": [
+        "status",
+        "--json"
+      ],
+      "env": {},
+      "exit": 0,
+      "stderr": [],
+      "stdout": "{\"tunnelholder\": \"0.4.0\", \"command\": \"status\", \"ok\": true, \"data\": {\"holders\": [{\"name\": \"vm\", \"kind\": \"lima\", \"state\": \"stopped\", \"version\": null, \"interface\": null}, {\"name\": \"office\", \"kind\": \"ssh\", \"state\": \"unreachable\", \"version\": null, \"interface\": null}], \"tunnels\": [], \"routes\": [{\"alias\": \"vm\", \"destination\": null, \"via\": \"direct\", \"master\": false, \"connection\": \"closed\", \"pid\": null, \"age\": null}], \"keys\": []}, \"problems\": []}\n"
+    }
+  ],
+  "configuration": "default_holder = \"vm\"\n[holder.vm]\nkind = \"lima\"\n[holder.office]\nkind = \"ssh\"\nssh = \"alice@office\"\n",
+  "description": "A stopped Lima holder and an unreachable SSH holder.",
+  "format": 1,
+  "scenario": "status-office-unreachable",
+  "tunnelholder": "0.4.0"
+}

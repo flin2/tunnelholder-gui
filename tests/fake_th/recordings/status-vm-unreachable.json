@@ -1,0 +1,19 @@
+{
+  "calls": [
+    {
+      "argv": [
+        "status",
+        "--json"
+      ],
+      "env": {},
+      "exit": 0,
+      "stderr": [],
+      "stdout": "{\"tunnelholder\": \"0.4.0\", \"command\": \"status\", \"ok\": true, \"data\": {\"holders\": [{\"name\": \"vm\", \"kind\": \"lima\", \"state\": \"unreachable\", \"version\": null, \"interface\": null}], \"tunnels\": [{\"name\": \"campus\", \"kind\": \"anyconnect\", \"holder\": \"vm\", \"state\": \"unknown\", \"expected\": false, \"interface\": null, \"since\": null, \"path\": null, \"region\": null}], \"routes\": [{\"alias\": \"vm\", \"destination\": null, \"via\": \"direct\", \"master\": false, \"connection\": \"closed\", \"pid\": null, \"age\": null}], \"keys\": []}, \"problems\": []}\n"
+    }
+  ],
+  "configuration": "[holder.vm]\nkind = \"lima\"\n[tunnel.campus]\nkind = \"anyconnect\"\nserver = \"vpn.example.edu\"\ninterface = \"camp0\"\n",
+  "description": "Lima cannot inspect the guest.",
+  "format": 1,
+  "scenario": "status-vm-unreachable",
+  "tunnelholder": "0.4.0"
+}

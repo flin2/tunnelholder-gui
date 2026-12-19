@@ -1,0 +1,28 @@
+{
+  "calls": [
+    {
+      "argv": [
+        "tunnel",
+        "down",
+        "campus",
+        "--on",
+        "office",
+        "--json",
+        "--no-input"
+      ],
+      "env": {
+        "DISPLAY": ":99"
+      },
+      "exit": 0,
+      "stderr": [
+        "Stopped 'campus'."
+      ],
+      "stdout": "{\"tunnelholder\": \"0.4.0\", \"command\": \"tunnel down\", \"ok\": true, \"data\": {\"tunnel\": \"campus\", \"holder\": \"office\"}, \"problems\": []}\n"
+    }
+  ],
+  "configuration": "default_holder = \"vm\"\n[holder.vm]\nkind = \"lima\"\n[holder.office]\nkind = \"ssh\"\nssh = \"alice@office\"\n[tunnel.campus]\nkind = \"anyconnect\"\nserver = \"vpn.example.edu\"\ninterface = \"camp0\"\nextra_hosts = [\"192.0.2.8\"]\n",
+  "description": "Stop AnyConnect on office while vm is the default holder.",
+  "format": 1,
+  "scenario": "tunnel-office-down-no-input",
+  "tunnelholder": "0.4.0"
+}

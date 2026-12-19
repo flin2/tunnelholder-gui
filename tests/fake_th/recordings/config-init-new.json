@@ -1,0 +1,21 @@
+{
+  "calls": [
+    {
+      "argv": [
+        "config",
+        "init"
+      ],
+      "env": {},
+      "exit": 0,
+      "stderr": [
+        "Created configuration at {HOME}/.config/tunnelholder/config.toml."
+      ],
+      "stdout": ""
+    }
+  ],
+  "configuration": "",
+  "description": "Create the initial configuration.",
+  "format": 1,
+  "scenario": "config-init-new",
+  "tunnelholder": "0.4.0"
+}

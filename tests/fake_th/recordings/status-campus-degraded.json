@@ -1,0 +1,19 @@
+{
+  "calls": [
+    {
+      "argv": [
+        "status",
+        "--json"
+      ],
+      "env": {},
+      "exit": 0,
+      "stderr": [],
+      "stdout": "{\"tunnelholder\": \"0.4.0\", \"command\": \"status\", \"ok\": true, \"data\": {\"holders\": [{\"name\": \"vm\", \"kind\": \"lima\", \"state\": \"running\", \"version\": \"0.4.0\", \"interface\": 3}], \"tunnels\": [{\"name\": \"campus\", \"kind\": \"anyconnect\", \"holder\": \"vm\", \"state\": \"degraded\", \"expected\": false, \"interface\": \"camp0\", \"since\": \"2026-12-18T06:13:42.877309+00:00\", \"path\": null, \"region\": null}, {\"name\": \"lab\", \"kind\": \"tailscale\", \"holder\": \"vm\", \"state\": \"up\", \"expected\": false, \"interface\": null, \"since\": null, \"path\": \"unknown\", \"region\": null}], \"routes\": [{\"alias\": \"vm\", \"destination\": null, \"via\": \"direct\", \"master\": false, \"connection\": \"closed\", \"pid\": null, \"age\": null}], \"keys\": []}, \"problems\": []}\n"
+    }
+  ],
+  "configuration": "[holder.vm]\nkind = \"lima\"\n[tunnel.campus]\nkind = \"anyconnect\"\nserver = \"vpn.example.edu\"\ninterface = \"camp0\"\n[tunnel.lab]\nkind = \"tailscale\"\n",
+  "description": "AnyConnect is degraded on a running Lima holder with Tailscale up.",
+  "format": 1,
+  "scenario": "status-campus-degraded",
+  "tunnelholder": "0.4.0"
+}

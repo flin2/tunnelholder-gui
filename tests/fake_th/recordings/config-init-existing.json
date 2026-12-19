@@ -1,0 +1,22 @@
+{
+  "calls": [
+    {
+      "argv": [
+        "config",
+        "init"
+      ],
+      "env": {},
+      "exit": 1,
+      "stderr": [
+        "error: {HOME}/.config/tunnelholder/config.toml: configuration already exists",
+        "Use th config show to inspect the configuration."
+      ],
+      "stdout": ""
+    }
+  ],
+  "configuration": "[holder.vm]\nkind = \"lima\"\n",
+  "description": "The configuration already exists.",
+  "format": 1,
+  "scenario": "config-init-existing",
+  "tunnelholder": "0.4.0"
+}

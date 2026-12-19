@@ -1,0 +1,24 @@
+{
+  "calls": [
+    {
+      "argv": [
+        "tunnel",
+        "down",
+        "lab",
+        "--on",
+        "lab",
+        "--json",
+        "--no-input"
+      ],
+      "env": {},
+      "exit": 2,
+      "stderr": [],
+      "stdout": "{\"tunnelholder\": \"0.4.0\", \"command\": \"tunnel down\", \"ok\": false, \"data\": {}, \"problems\": [{\"code\": \"tailnet-managed-by-user\", \"message\": \"Tailscale on 'lab' is managed by the user.\", \"fix\": \"On the holder, run sudo tailscale down.\"}]}\n"
+    }
+  ],
+  "configuration": "[holder.lab]\nkind = \"ssh\"\nssh = \"alice@lab\"\n[tunnel.lab]\nkind = \"tailscale\"\n",
+  "description": "Tailscale on the SSH holder is managed by the user.",
+  "format": 1,
+  "scenario": "tunnel-lab-down-managed",
+  "tunnelholder": "0.4.0"
+}

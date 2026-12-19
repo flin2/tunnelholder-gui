@@ -1,0 +1,19 @@
+{
+  "calls": [
+    {
+      "argv": [
+        "status",
+        "--json"
+      ],
+      "env": {},
+      "exit": 0,
+      "stderr": [],
+      "stdout": "{\"tunnelholder\": \"0.4.0\", \"command\": \"status\", \"ok\": true, \"data\": {\"holders\": [{\"name\": \"vm\", \"kind\": \"lima\", \"state\": \"running\", \"version\": \"0.4.0\", \"interface\": 3}, {\"name\": \"office\", \"kind\": \"ssh\", \"state\": \"running\", \"version\": \"0.4.0\", \"interface\": 3}], \"tunnels\": [{\"name\": \"campus\", \"kind\": \"anyconnect\", \"holder\": \"vm\", \"state\": \"up\", \"expected\": false, \"interface\": \"camp0\", \"since\": \"2026-12-18T06:13:47.679717+00:00\", \"path\": null, \"region\": null}, {\"name\": \"campus\", \"kind\": \"anyconnect\", \"holder\": \"office\", \"state\": \"up\", \"expected\": false, \"interface\": \"camp0\", \"since\": \"2026-12-18T06:13:47.681749+00:00\", \"path\": null, \"region\": null}], \"routes\": [{\"alias\": \"vm\", \"destination\": null, \"via\": \"direct\", \"master\": false, \"connection\": \"closed\", \"pid\": null, \"age\": null}], \"keys\": []}, \"problems\": []}\n"
+    }
+  ],
+  "configuration": "default_holder = \"vm\"\n[holder.vm]\nkind = \"lima\"\n[holder.office]\nkind = \"ssh\"\nssh = \"alice@office\"\n[tunnel.campus]\nkind = \"anyconnect\"\nserver = \"vpn.example.edu\"\ninterface = \"camp0\"\n",
+  "description": "The same AnyConnect tunnel runs on two holders.",
+  "format": 1,
+  "scenario": "status-campus-two-holders",
+  "tunnelholder": "0.4.0"
+}

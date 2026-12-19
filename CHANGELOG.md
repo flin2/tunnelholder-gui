@@ -1,0 +1,14 @@
+## 0.1.0 — 2026-12-19
+
+- Add a desktop window to manage tunnels, Lima holders, shared SSH connections, and keys. The menu bar or tray also lets you toggle supported tunnels and start or stop Lima holders.
+- Add a desktop application icon with a navy "Th" and a violet dot.
+- Switch between grouped tunnels and a flat list. Use the information icon to view row details or check an unavailable holder without logging in.
+- Confirm tunnel disconnects, including from the menu bar or tray, and shared SSH connection closures. **Keep connected** is the default, including when retrying in a terminal.
+- Run the macOS menu bar in a separate helper so it stays available in full-screen Spaces. **Show in Dock** adds an optional Dock icon.
+- Ignore outdated menu selections after a status timeout or target change. Restore the window if the macOS menu helper stops responding and cannot recover.
+- Send interactive actions and retries to a terminal, and show drop and holder reachability notifications when the desktop supports them.
+- Clear earlier action failures and their retries on the next accepted action, manual refresh or manual configuration check.
+- Add an **Open TunnelHolder** action to Linux notifications when the desktop and `notify-send` support it.
+- Click the configuration filename to see and copy its full path, open or create the file, and validate it.
+- Add a Diagnose view with copyable advice and an in-memory activity log.
+- Add `th-gui --check` for setup checks and installation guides for macOS and Linux.

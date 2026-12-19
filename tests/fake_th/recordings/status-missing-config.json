@@ -1,0 +1,19 @@
+{
+  "calls": [
+    {
+      "argv": [
+        "status",
+        "--json"
+      ],
+      "env": {},
+      "exit": 2,
+      "stderr": [],
+      "stdout": "{\"tunnelholder\": \"0.4.0\", \"command\": \"status\", \"ok\": false, \"data\": {}, \"problems\": [{\"code\": \"missing-config\", \"message\": \"{HOME}/.config/tunnelholder/config.toml: configuration file is missing\", \"fix\": \"Run th config init.\"}]}\n"
+    }
+  ],
+  "configuration": "",
+  "description": "Status before configuration exists.",
+  "format": 1,
+  "scenario": "status-missing-config",
+  "tunnelholder": "0.4.0"
+}

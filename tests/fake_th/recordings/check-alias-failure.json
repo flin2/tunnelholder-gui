@@ -1,0 +1,19 @@
+{
+  "calls": [
+    {
+      "argv": [
+        "check",
+        "--json"
+      ],
+      "env": {},
+      "exit": 1,
+      "stderr": [],
+      "stdout": "{\"tunnelholder\": \"0.4.0\", \"command\": \"check\", \"ok\": false, \"data\": {\"checks\": [{\"group\": \"aliases\", \"subject\": \"vm\", \"result\": \"fail\", \"detail\": \"vm: expected host '127.0.0.1' and jump 'none'. The effective host is 'vm' and jump is 'none'.\"}, {\"group\": \"holders\", \"subject\": \"vm\", \"result\": \"skipped\", \"detail\": \"An earlier group failed.\"}]}, \"problems\": [{\"code\": \"alias-mismatch\", \"message\": \"vm: expected host '127.0.0.1' and jump 'none'. The effective host is 'vm' and jump is 'none'.\", \"fix\": \"th ssh check\"}]}\n"
+    }
+  ],
+  "configuration": "[holder.vm]\nkind = \"lima\"\n",
+  "description": "An alias fails before holder checks after SSH removal.",
+  "format": 1,
+  "scenario": "check-alias-failure",
+  "tunnelholder": "0.4.0"
+}

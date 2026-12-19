@@ -1,0 +1,21 @@
+{
+  "calls": [
+    {
+      "argv": [
+        "key",
+        "lock",
+        "alice",
+        "--json"
+      ],
+      "env": {},
+      "exit": 0,
+      "stderr": [],
+      "stdout": "{\"tunnelholder\": \"0.4.0\", \"command\": \"key lock\", \"ok\": true, \"data\": {\"key\": \"alice\"}, \"problems\": []}\n"
+    }
+  ],
+  "configuration": "\n[destination.cluster]\nhost = \"cluster.example.edu\"\nuser = \"alice\"\nkey = \"alice\"\n\n[key.alice]\nfile = \"~/.ssh/alice\"\n\n[ssh]\nidentity_agent = \"{HOME}/agent.sock\"\n",
+  "description": "Remove alice from the selected agent.",
+  "format": 1,
+  "scenario": "key-lock",
+  "tunnelholder": "0.4.0"
+}

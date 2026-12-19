@@ -1,0 +1,32 @@
+{
+  "calls": [
+    {
+      "argv": [
+        "status",
+        "--json"
+      ],
+      "env": {},
+      "exit": 0,
+      "stderr": [],
+      "stdout": "{\"tunnelholder\": \"0.4.0\", \"command\": \"status\", \"ok\": true, \"data\": {\"holders\": [], \"tunnels\": [], \"routes\": [{\"alias\": \"cluster\", \"destination\": \"cluster\", \"via\": \"direct\", \"master\": true, \"connection\": \"closed\", \"pid\": null, \"age\": null}], \"keys\": []}, \"problems\": []}\n"
+    },
+    {
+      "argv": [
+        "master",
+        "up",
+        "cluster",
+        "--json",
+        "--no-input"
+      ],
+      "env": {},
+      "exit": 0,
+      "stderr": [],
+      "stdout": "{\"tunnelholder\": \"0.4.0\", \"command\": \"master up\", \"ok\": true, \"data\": {\"routes\": [{\"alias\": \"cluster\", \"result\": \"opened\"}]}, \"problems\": []}\n"
+    }
+  ],
+  "configuration": "[destination.cluster]\nhost = \"cluster.example.edu\"\nmaster = true\n",
+  "description": "Open a shared connection to cluster.",
+  "format": 1,
+  "scenario": "master-up-no-input",
+  "tunnelholder": "0.4.0"
+}

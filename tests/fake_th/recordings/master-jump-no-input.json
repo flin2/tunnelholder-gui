@@ -1,0 +1,24 @@
+{
+  "calls": [
+    {
+      "argv": [
+        "master",
+        "up",
+        "cluster",
+        "--json",
+        "--no-input"
+      ],
+      "env": {},
+      "exit": 1,
+      "stderr": [
+        "Permission denied (publickey,password)."
+      ],
+      "stdout": "{\"tunnelholder\": \"0.4.0\", \"command\": \"master up\", \"ok\": false, \"data\": {\"routes\": [{\"alias\": \"cluster\", \"result\": \"failed\"}]}, \"problems\": [{\"code\": \"program-failed\", \"message\": \"cluster: Program 'ssh' exited with code 255.\", \"fix\": null}]}\n"
+    }
+  ],
+  "configuration": "[destination.cluster]\nhost = \"cluster.example.edu\"\nmaster = true\n",
+  "description": "The jump to cluster requires interactive authentication.",
+  "format": 1,
+  "scenario": "master-jump-no-input",
+  "tunnelholder": "0.4.0"
+}

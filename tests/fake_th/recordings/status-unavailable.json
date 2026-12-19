@@ -1,0 +1,19 @@
+{
+  "calls": [
+    {
+      "argv": [
+        "status",
+        "--json"
+      ],
+      "env": {},
+      "exit": 1,
+      "stderr": [],
+      "stdout": "{\"tunnelholder\": \"0.4.0\", \"command\": \"status\", \"ok\": false, \"data\": {\"holders\": [{\"name\": \"office\", \"kind\": \"ssh\", \"state\": \"unreachable\", \"version\": null, \"interface\": null}], \"tunnels\": [], \"routes\": [], \"keys\": []}, \"problems\": [{\"code\": \"status-unavailable\", \"message\": \"Could not observe any status.\", \"fix\": \"Run th doctor to check the client configuration and programs.\"}]}\n"
+    }
+  ],
+  "configuration": "[holder.office]\nkind = \"ssh\"\nssh = \"alice@office\"\n",
+  "description": "The only holder returns an invalid reply.",
+  "format": 1,
+  "scenario": "status-unavailable",
+  "tunnelholder": "0.4.0"
+}

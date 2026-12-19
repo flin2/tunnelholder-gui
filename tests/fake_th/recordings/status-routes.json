@@ -1,0 +1,19 @@
+{
+  "calls": [
+    {
+      "argv": [
+        "status",
+        "--json"
+      ],
+      "env": {},
+      "exit": 0,
+      "stderr": [],
+      "stdout": "{\"tunnelholder\": \"0.4.0\", \"command\": \"status\", \"ok\": true, \"data\": {\"holders\": [{\"name\": \"vm\", \"kind\": \"lima\", \"state\": \"stopped\", \"version\": null, \"interface\": null}], \"tunnels\": [], \"routes\": [{\"alias\": \"vm\", \"destination\": null, \"via\": \"direct\", \"master\": false, \"connection\": \"closed\", \"pid\": null, \"age\": null}, {\"alias\": \"cluster\", \"destination\": \"cluster\", \"via\": \"direct\", \"master\": true, \"connection\": \"open\", \"pid\": 1200, \"age\": 42}], \"keys\": []}, \"problems\": []}\n"
+    }
+  ],
+  "configuration": "[holder.vm]\nkind = \"lima\"\n[destination.cluster]\nhost = \"cluster.example.edu\"\nmaster = true\n",
+  "description": "The shared connection to cluster is open and vm is closed.",
+  "format": 1,
+  "scenario": "status-routes",
+  "tunnelholder": "0.4.0"
+}

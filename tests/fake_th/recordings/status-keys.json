@@ -1,0 +1,29 @@
+{
+  "calls": [
+    {
+      "argv": [
+        "status",
+        "--json"
+      ],
+      "env": {},
+      "exit": 0,
+      "stderr": [],
+      "stdout": "{\"tunnelholder\": \"0.4.0\", \"command\": \"status\", \"ok\": true, \"data\": {\"holders\": [], \"tunnels\": [], \"routes\": [{\"alias\": \"cluster\", \"destination\": \"cluster\", \"via\": \"direct\", \"master\": false, \"connection\": \"closed\", \"pid\": null, \"age\": null}], \"keys\": [{\"name\": \"alice\", \"fingerprint\": \"SHA256:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\", \"agent\": \"{HOME}/agent.sock\", \"authorized\": false}]}, \"problems\": []}\n"
+    },
+    {
+      "argv": [
+        "status",
+        "--json"
+      ],
+      "env": {},
+      "exit": 0,
+      "stderr": [],
+      "stdout": "{\"tunnelholder\": \"0.4.0\", \"command\": \"status\", \"ok\": true, \"data\": {\"holders\": [], \"tunnels\": [], \"routes\": [{\"alias\": \"cluster\", \"destination\": \"cluster\", \"via\": \"direct\", \"master\": false, \"connection\": \"closed\", \"pid\": null, \"age\": null}], \"keys\": [{\"name\": \"alice\", \"fingerprint\": \"SHA256:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\", \"agent\": \"{HOME}/agent.sock\", \"authorized\": true}]}, \"problems\": []}\n"
+    }
+  ],
+  "configuration": "\n[destination.cluster]\nhost = \"cluster.example.edu\"\nuser = \"alice\"\nkey = \"alice\"\n\n[key.alice]\nfile = \"~/.ssh/alice\"\n\n[ssh]\nidentity_agent = \"{HOME}/agent.sock\"\n",
+  "description": "The same key is first locked and then authorized.",
+  "format": 1,
+  "scenario": "status-keys",
+  "tunnelholder": "0.4.0"
+}

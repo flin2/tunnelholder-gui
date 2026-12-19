@@ -1,6 +1,6 @@
 # Install and use TunnelHolder GUI
 
-TunnelHolder GUI is a desktop companion for the TunnelHolder CLI. Use it on the Mac or Linux desktop where you sign in to VPNs and start SSH sessions. The install commands below apply once TunnelHolder GUI 0.1.0 is available on PyPI.
+TunnelHolder GUI is a desktop companion for the TunnelHolder CLI. Use it on the Mac or Linux desktop where you sign in to VPNs and start SSH sessions.
 
 ## Install and check
 

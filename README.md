@@ -10,7 +10,7 @@ A **holder** is the machine that runs a tunnel. Here, `campus` is degraded on `v
 
 **The GUI install includes TunnelHolder.** uv installs a compatible command-line interface (CLI) in the GUI's own environment.
 
-Use Python 3.11 through 3.13 and [uv](https://docs.astral.sh/uv/getting-started/installation/). Once 0.1.0 is on PyPI, run these commands in a terminal. Expect a setup report showing the Qt platform, TunnelHolder version and configuration path.
+Use Python 3.11 through 3.13 and [uv](https://docs.astral.sh/uv/getting-started/installation/). Run these commands in a terminal. Expect a setup report showing the Qt platform, TunnelHolder version and configuration path.
 
 ```sh
 uv tool install tunnelholder-gui

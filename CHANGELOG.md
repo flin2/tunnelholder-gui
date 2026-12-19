@@ -1,3 +1,8 @@
+## 0.1.1 — 2026-12-19
+
+- Install the Qt libraries needed to run the test suite on GitHub's Ubuntu runners. The desktop app is unchanged from 0.1.0.
+- Update the installation guides for the first PyPI release.
+
 ## 0.1.0 — 2026-12-19
 
 - Add a desktop window to manage tunnels, Lima holders, shared SSH connections, and keys. The menu bar or tray also lets you toggle supported tunnels and start or stop Lima holders.
